@@ -1,8 +1,22 @@
 {
     "name": "@csgt/sidebar",
-    "version": "0.1.0",
+    "version": "4.1.0",
     "description": "Bootstrap 5.3 sidebar for server-rendered CSGT menus",
+    "keywords": [
+        "sidebar",
+        "adminlte",
+        "bootstrap"
+    ],
+    "homepage": "https://github.com/csgt/sidebar#readme",
+    "bugs": {
+        "url": "https://github.com/csgt/sidebar/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/csgt/sidebar.git"
+    },
     "license": "MIT",
+    "author": "Jose Galindo",
     "type": "module",
     "exports": {
         ".": "./index.js",
@@ -13,6 +27,7 @@
         "./sidebar.css": "./sidebar.css",
         "./vue": "./SidebarSearch.vue"
     },
+    "main": "index.js",
     "files": [
         "bootstrap.css",
         "compat.js",
@@ -22,10 +37,9 @@
         "sidebar.css",
         "SidebarSearch.vue"
     ],
-    "sideEffects": [
-        "./plugins.js",
-        "*.css"
-    ],
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
     "dependencies": {
         "bootstrap": "^5.3.0"
     },
@@ -39,5 +53,9 @@
     },
     "publishConfig": {
         "access": "public"
-    }
+    },
+    "sideEffects": [
+        "./plugins.js",
+        "*.css"
+    ]
 }
