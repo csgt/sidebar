@@ -76,4 +76,4 @@ Search checks labels at every level, including closed branches. Matches ignore c
 
 ## Publish
 
-From this directory, run `npm pack --dry-run` to inspect the package. Run `npm publish` when ready, using an npm account with publish access to the `@csgt` scope.
+Run `./dockerpublish.sh --dry-run` to preview the package using Docker. Run `./dockerpublish.sh` to publish with an npm account that has publish access to the `@csgt` scope. Set `NPM_TOKEN` to authenticate with a token, or sign in when the script prompts you.

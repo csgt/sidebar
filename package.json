@@ -19,23 +19,17 @@
     "author": "Jose Galindo",
     "type": "module",
     "exports": {
-        ".": "./index.js",
-        "./bootstrap.css": "./bootstrap.css",
-        "./compat": "./compat.js",
-        "./compat.css": "./compat.css",
-        "./plugins": "./plugins.js",
-        "./sidebar.css": "./sidebar.css",
-        "./vue": "./SidebarSearch.vue"
+        ".": "./src/index.js",
+        "./bootstrap.css": "./src/bootstrap.css",
+        "./compat": "./src/compat.js",
+        "./compat.css": "./src/compat.css",
+        "./plugins": "./src/plugins.js",
+        "./sidebar.css": "./src/sidebar.css",
+        "./vue": "./src/SidebarSearch.vue"
     },
-    "main": "index.js",
+    "main": "./src/index.js",
     "files": [
-        "bootstrap.css",
-        "compat.js",
-        "compat.css",
-        "index.js",
-        "plugins.js",
-        "sidebar.css",
-        "SidebarSearch.vue"
+        "src/"
     ],
     "scripts": {
         "test": "echo \"Error: no test specified\" && exit 1"
@@ -55,7 +49,7 @@
         "access": "public"
     },
     "sideEffects": [
-        "./plugins.js",
-        "*.css"
+        "./src/plugins.js",
+        "./src/*.css"
     ]
 }
