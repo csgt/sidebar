@@ -17,110 +17,125 @@
     </div>
 </template>
 
-<script setup>
-import { onBeforeUnmount, ref, watch } from "vue";
-
-const props = defineProps({
-    menuId: { type: String, required: true },
-    label: { type: String, default: "Search menu" },
-    emptyMessage: { type: String, default: "No matching menu items." },
-});
-
-const query = ref("");
-const noResults = ref(false);
-let entries;
-
+<script>
+// Options API and ES2015 syntax only, so this works with Vue 2.6+ and Vue 3.
 function normalize(text) {
     return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 }
 
 function readEntries(list) {
-    return Array.from(list.children, (item) => {
-        const control = item.querySelector(":scope > .nav-link, :scope > form > .nav-link");
-        const submenu = control?.matches('[data-bs-toggle="collapse"]')
+    return Array.prototype.map.call(list.children, function (item) {
+        var control = item.querySelector(":scope > .nav-link, :scope > form > .nav-link");
+        var submenu = control && control.matches('[data-bs-toggle="collapse"]')
             ? item.querySelector(":scope > ul")
             : null;
 
         return {
-            item,
-            control,
-            label: normalize(control?.textContent ?? ""),
+            item: item,
+            control: control,
+            label: normalize(control ? control.textContent : ""),
             hidden: item.classList.contains("d-none"),
-            submenu,
+            submenu: submenu,
             expanded: submenu && control.getAttribute("aria-expanded"),
             children: submenu ? readEntries(submenu) : [],
         };
     });
 }
 
-function filterEntries(entries, terms, parentMatches = false) {
-    let hasMatches = false;
+function filterEntries(entries, terms, parentMatches) {
+    var hasMatches = false;
 
-    for (const { item, control, label, hidden, submenu, children } of entries) {
-        const matches = !hidden && (parentMatches || terms.every((term) => label.includes(term)));
-        const descendantMatches = filterEntries(children, terms, matches);
-        const visible = !hidden && (matches || descendantMatches);
-        item.classList.toggle("d-none", !visible);
+    entries.forEach(function (entry) {
+        var matches = !entry.hidden && (parentMatches || terms.every(function (term) {
+            return entry.label.indexOf(term) !== -1;
+        }));
+        var descendantMatches = filterEntries(entry.children, terms, matches);
+        var visible = !entry.hidden && (matches || descendantMatches);
+        entry.item.classList.toggle("d-none", !visible);
 
-        if (submenu) {
+        if (entry.submenu) {
             // Keep Bootstrap's saved accordion state while showing every matching branch.
-            control.removeAttribute("data-bs-toggle");
-            control.setAttribute("aria-disabled", "true");
-            control.setAttribute("aria-expanded", String(visible));
-            control.classList.toggle("collapsed", !visible);
-            for (const utility of ["d-flex", "h-auto", "overflow-visible"]) {
-                submenu.classList.toggle(utility, visible);
-            }
+            entry.control.removeAttribute("data-bs-toggle");
+            entry.control.setAttribute("aria-disabled", "true");
+            entry.control.setAttribute("aria-expanded", String(visible));
+            entry.control.classList.toggle("collapsed", !visible);
+            ["d-flex", "h-auto", "overflow-visible"].forEach(function (utility) {
+                entry.submenu.classList.toggle(utility, visible);
+            });
         }
 
-        hasMatches ||= visible;
-    }
+        hasMatches = hasMatches || visible;
+    });
 
     return hasMatches;
 }
 
 function restoreEntries(entries) {
-    for (const { item, control, hidden, submenu, expanded, children } of entries) {
-        item.classList.toggle("d-none", hidden);
-        if (submenu) {
-            submenu.classList.remove("d-flex", "h-auto", "overflow-visible");
-            control.removeAttribute("aria-disabled");
-            control.setAttribute("data-bs-toggle", "collapse");
-            control.setAttribute("aria-expanded", expanded);
-            control.classList.toggle("collapsed", expanded !== "true");
-            restoreEntries(children);
+    entries.forEach(function (entry) {
+        entry.item.classList.toggle("d-none", entry.hidden);
+        if (entry.submenu) {
+            entry.submenu.classList.remove("d-flex", "h-auto", "overflow-visible");
+            entry.control.removeAttribute("aria-disabled");
+            entry.control.setAttribute("data-bs-toggle", "collapse");
+            entry.control.setAttribute("aria-expanded", entry.expanded);
+            entry.control.classList.toggle("collapsed", entry.expanded !== "true");
+            restoreEntries(entry.children);
         }
-    }
+    });
 }
 
-function reset() {
-    if (entries) {
-        restoreEntries(entries);
-        entries = undefined;
-    }
-    noResults.value = false;
-}
+export default {
+    name: "SidebarSearch",
+    props: {
+        menuId: { type: String, required: true },
+        label: { type: String, default: "Search menu" },
+        emptyMessage: { type: String, default: "No matching menu items." },
+    },
+    data: function () {
+        return { query: "", noResults: false };
+    },
+    watch: {
+        query: function (value) {
+            var search = normalize(value);
+            if (!search) {
+                this.reset();
+                return;
+            }
 
-function clearWithEscape(event) {
-    if (query.value) {
-        event.stopPropagation();
-        query.value = "";
-    }
-}
-
-watch(query, (value) => {
-    const search = normalize(value);
-    if (!search) {
-        reset();
-        return;
-    }
-
-    const menu = document.getElementById(props.menuId);
-    if (menu) {
-        entries ??= readEntries(menu);
-        noResults.value = !filterEntries(entries, search.split(/\s+/));
-    }
-});
-
-onBeforeUnmount(reset);
+            var menu = document.getElementById(this.menuId);
+            if (menu) {
+                if (!this.entries) {
+                    this.entries = readEntries(menu);
+                }
+                this.noResults = !filterEntries(this.entries, search.split(/\s+/), false);
+            }
+        },
+    },
+    created: function () {
+        // Not reactive on purpose: these are DOM references.
+        this.entries = undefined;
+    },
+    // Vue 2 calls beforeDestroy, Vue 3 calls beforeUnmount.
+    beforeDestroy: function () {
+        this.reset();
+    },
+    beforeUnmount: function () {
+        this.reset();
+    },
+    methods: {
+        reset: function () {
+            if (this.entries) {
+                restoreEntries(this.entries);
+                this.entries = undefined;
+            }
+            this.noResults = false;
+        },
+        clearWithEscape: function (event) {
+            if (this.query) {
+                event.stopPropagation();
+                this.query = "";
+            }
+        },
+    },
+};
 </script>

@@ -66,7 +66,7 @@ Set `--csgt-sidebar-width` on the drawer to override its default width of `16rem
 
 ## Vue search
 
-Import `SidebarSearch` from `@csgt/sidebar/vue` in an app with Vue 3 and its single-file component compiler. Place the component above the enhanced menu and pass the list's HTML ID as `menu-id`.
+Import `SidebarSearch` from `@csgt/sidebar/vue` in an app with Vue 2.6+ or Vue 3 and a single-file component compiler (`vue-loader` or `@vitejs/plugin-vue`). Place the component above the enhanced menu and pass the list's HTML ID as `menu-id`.
 
 ```vue
 <SidebarSearch menu-id="sidebar-menu" />
