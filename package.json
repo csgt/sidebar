@@ -1,0 +1,43 @@
+{
+    "name": "@csgt/sidebar",
+    "version": "0.1.0",
+    "description": "Bootstrap 5.3 sidebar for server-rendered CSGT menus",
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        ".": "./index.js",
+        "./bootstrap.css": "./bootstrap.css",
+        "./compat": "./compat.js",
+        "./compat.css": "./compat.css",
+        "./plugins": "./plugins.js",
+        "./sidebar.css": "./sidebar.css",
+        "./vue": "./SidebarSearch.vue"
+    },
+    "files": [
+        "bootstrap.css",
+        "compat.js",
+        "compat.css",
+        "index.js",
+        "plugins.js",
+        "sidebar.css",
+        "SidebarSearch.vue"
+    ],
+    "sideEffects": [
+        "./plugins.js",
+        "*.css"
+    ],
+    "dependencies": {
+        "bootstrap": "^5.3.0"
+    },
+    "peerDependencies": {
+        "vue": "^3.3.0"
+    },
+    "peerDependenciesMeta": {
+        "vue": {
+            "optional": true
+        }
+    },
+    "publishConfig": {
+        "access": "public"
+    }
+}

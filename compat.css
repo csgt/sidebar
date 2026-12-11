@@ -1,0 +1,105 @@
+@import "./sidebar.css";
+
+.app-wrapper:has(> .app-sidebar) {
+    display: grid;
+    min-height: 100vh;
+    grid-template-areas: "header" "main" "footer";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+}
+
+.app-wrapper:has(> .app-sidebar) > .app-header {
+    grid-area: header;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.app-wrapper:has(> .app-sidebar) > .app-main {
+    grid-area: main;
+}
+
+.app-wrapper:has(> .app-sidebar) .app-content-header,
+.app-wrapper:has(> .app-sidebar) .app-content {
+    padding-block: .75rem;
+}
+
+.app-wrapper:has(> .app-sidebar) > .app-footer {
+    grid-area: footer;
+    padding: 1rem;
+    border-top: var(--bs-border-width) solid var(--bs-border-color);
+    background: var(--bs-body-bg);
+}
+
+.app-wrapper:has(> .app-sidebar) .float-right {
+    float: inline-end;
+}
+
+.card-header > .card-tools {
+    float: inline-end;
+}
+
+.card-header > .card-tools > .btn-tool {
+    --bs-btn-padding-x: .5rem;
+    --bs-btn-padding-y: .25rem;
+}
+
+.app-wrapper:has(> .app-sidebar) .sidebar-wrapper {
+    padding: .75rem;
+}
+
+.app-wrapper:has(> .app-sidebar) .user-panel {
+    align-items: center;
+}
+
+.app-wrapper:has(> .app-sidebar) .user-panel a {
+    color: var(--bs-body-color);
+    text-decoration: none;
+}
+
+.app-wrapper:has(> .app-sidebar) .nav-header {
+    padding: .75rem var(--bs-nav-link-padding-x) .25rem;
+    color: var(--bs-secondary-color);
+    font-size: .875em;
+}
+
+.app-wrapper:has(> .app-sidebar) .sidebar-menu form .nav-link {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+}
+
+.app-wrapper:has(> .app-sidebar) .sidebar-menu form p {
+    margin: 0;
+}
+
+@media (max-width: 991.98px) {
+    .app-wrapper > .app-sidebar:not(.offcanvas-lg) {
+        display: none;
+    }
+}
+
+@media (min-width: 992px) {
+    .app-wrapper:has(> .app-sidebar) {
+        grid-template-areas: "sidebar header" "sidebar main" "sidebar footer";
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .app-wrapper:has(> .app-sidebar) > .app-sidebar {
+        grid-area: sidebar;
+        position: sticky;
+        top: 0;
+        width: var(--csgt-sidebar-width, 16rem);
+        height: 100vh;
+        height: 100dvh;
+    }
+
+    .app-wrapper:has(> .app-sidebar) > .app-sidebar[hidden] {
+        display: none;
+    }
+
+    .app-wrapper:has(> .app-sidebar) .sidebar-wrapper {
+        height: 100%;
+        overflow: auto;
+    }
+}
