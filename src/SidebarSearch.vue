@@ -30,15 +30,34 @@ function readEntries(list) {
             ? item.querySelector(":scope > ul")
             : null;
 
-        return {
+        var entry = {
             item: item,
             control: control,
             label: normalize(control ? control.textContent : ""),
             hidden: item.classList.contains("d-none"),
             submenu: submenu,
             expanded: submenu && control.getAttribute("aria-expanded"),
+            submenuHidden: submenu && submenu.classList.contains("d-none"),
             children: submenu ? readEntries(submenu) : [],
         };
+
+        if (submenu) {
+            entry.toggle = function () {
+                setFilteredExpanded(entry, control.getAttribute("aria-expanded") !== "true");
+            };
+            control.addEventListener("click", entry.toggle);
+        }
+
+        return entry;
+    });
+}
+
+function setFilteredExpanded(entry, expanded) {
+    entry.control.setAttribute("aria-expanded", String(expanded));
+    entry.control.classList.toggle("collapsed", !expanded);
+    entry.submenu.classList.toggle("d-none", !expanded || entry.submenuHidden);
+    ["d-flex", "h-auto", "overflow-visible"].forEach(function (utility) {
+        entry.submenu.classList.toggle(utility, expanded);
     });
 }
 
@@ -56,12 +75,7 @@ function filterEntries(entries, terms, parentMatches) {
         if (entry.submenu) {
             // Keep Bootstrap's saved accordion state while showing every matching branch.
             entry.control.removeAttribute("data-bs-toggle");
-            entry.control.setAttribute("aria-disabled", "true");
-            entry.control.setAttribute("aria-expanded", String(visible));
-            entry.control.classList.toggle("collapsed", !visible);
-            ["d-flex", "h-auto", "overflow-visible"].forEach(function (utility) {
-                entry.submenu.classList.toggle(utility, visible);
-            });
+            setFilteredExpanded(entry, visible);
         }
 
         hasMatches = hasMatches || visible;
@@ -75,7 +89,8 @@ function restoreEntries(entries) {
         entry.item.classList.toggle("d-none", entry.hidden);
         if (entry.submenu) {
             entry.submenu.classList.remove("d-flex", "h-auto", "overflow-visible");
-            entry.control.removeAttribute("aria-disabled");
+            entry.submenu.classList.toggle("d-none", entry.submenuHidden);
+            entry.control.removeEventListener("click", entry.toggle);
             entry.control.setAttribute("data-bs-toggle", "collapse");
             entry.control.setAttribute("aria-expanded", entry.expanded);
             entry.control.classList.toggle("collapsed", entry.expanded !== "true");

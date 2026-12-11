@@ -7,7 +7,7 @@ A responsive Bootstrap 5.3 sidebar and a browser adapter for menus rendered by `
 Install with `npm install @csgt/sidebar`. Bootstrap 5.3 is installed with it. Use the package's Bootstrap stylesheet or your existing Bootstrap Sass build.
 
 ```js
-import "@csgt/sidebar/plugins";
+import "bootstrap";
 import "@csgt/sidebar/bootstrap.css";
 import "@csgt/sidebar/sidebar.css";
 import { enhanceSidebarMenu } from "@csgt/sidebar";
@@ -15,7 +15,7 @@ import { enhanceSidebarMenu } from "@csgt/sidebar";
 document.querySelectorAll("[data-csgt-sidebar-menu]").forEach(enhanceSidebarMenu);
 ```
 
-Run the adapter after the menu has been rendered. If your application already loads Bootstrap JavaScript with Collapse and Offcanvas, omit the `@csgt/sidebar/plugins` import. The optional entry point loads just those two plugins. The sidebar uses the icons already supplied by your application.
+Run the adapter after the menu has been rendered. Load the full Bootstrap JavaScript (`import "bootstrap"`). Do not combine it with `@csgt/sidebar/plugins`: that entry point is a second copy of Collapse and Offcanvas, and loading both makes menu headers toggle twice. Use `plugins` only when nothing else imports Bootstrap. The sidebar uses the icons already supplied by your application.
 
 ## Existing AdminLTE 4 layouts
 

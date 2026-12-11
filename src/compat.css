@@ -73,6 +73,11 @@
     margin: 0;
 }
 
+/* Hide the raw server markup until the adapter has enhanced it, to avoid a flash. */
+.app-wrapper:has(> .app-sidebar):not(.csgt-adminlte-compat) .sidebar-menu {
+    visibility: hidden;
+}
+
 @media (max-width: 991.98px) {
     .app-wrapper > .app-sidebar:not(.offcanvas-lg) {
         display: none;
@@ -95,7 +100,7 @@
     }
 
     .app-wrapper:has(> .app-sidebar) > .app-sidebar[hidden] {
-        display: none;
+        display: none !important;
     }
 
     .app-wrapper:has(> .app-sidebar) .sidebar-wrapper {
