@@ -11,14 +11,17 @@ import CsgtForgotPassword from "./auth/CsgtForgotPassword.vue";
 import CsgtResetPassword from "./auth/CsgtResetPassword.vue";
 import CsgtConfirmPassword from "./auth/CsgtConfirmPassword.vue";
 import CsgtVerifyEmail from "./auth/CsgtVerifyEmail.vue";
+import { install as installI18n, t, setMessages } from "./i18n.js";
 
 export {
     CsgtLayout, CsgtMenu, CsgtAccountMenu, SidebarSearch,
     CsgtAuthCard, CsgtAuthField, CsgtAuthForm,
+    t, setMessages,
     CsgtLogin, CsgtRegister, CsgtForgotPassword, CsgtResetPassword, CsgtConfirmPassword, CsgtVerifyEmail,
 };
 
-export function install(app) {
+export function install(app, options = {}) {
+    installI18n(app, options);
     app.component("csgt-layout", CsgtLayout);
     app.component("csgt-menu", CsgtMenu);
     app.component("csgt-account-menu", CsgtAccountMenu);

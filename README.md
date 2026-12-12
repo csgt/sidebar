@@ -32,7 +32,15 @@ If only your role editor still uses the legacy `card-tools` and `btn-tool` class
 
 ## Vue layout (v5)
 
-See [CHANGELOG.md](CHANGELOG.md) for upgrading from v4.
+See [CHANGELOG.md](CHANGELOG.md) for the breaking changes from v4.
+
+### Upgrade route
+
+1. **AdminLTE 4 layouts:** use the compatibility files above (quick path) and drop `admin-lte`.
+2. **v4 server-rendered layout** (`csgt/menu` ^9, `Menu::menu()` HTML, `data-csgt-sidebar-menu`): move to v5 with `composer update csgt/utils csgt/menu csgt/ui`, `npm install @csgt/sidebar@^5` and `php artisan ui:auth sidebar --force`. `layouts/app.blade.php` shrinks to one `<csgt-layout>`; the menu comes from `Menu::nodes()` (`csgt/utils` ^10.1). Vue 3 is required.
+3. **Custom menu HTML:** keep it in the `#menu` slot.
+
+The `csgt/ui` README has the full checklist (Sass entry, `app.use(CsgtSidebar)`, `lang` path, email verification routes).
 
 v5 is Vue 3 only and replaces the hand-written Blade layout with one component. The server sends data (the menu tree and the user) and Vue renders everything: sidebar, search, account menu, header, content area and footer.
 
@@ -66,7 +74,17 @@ Pass the data with `{{ json_encode(...) }}` inside double quotes, as above, so B
 
 Menu nodes are `{label, icon, url, active, children}`; `Menu::nodes()` from `csgt/utils` builds them (the server decides which leaf is `active`; Vue opens its ancestors). Labels render as text.
 
-Props: `app-name`, `logo` (image URL), `user`, `menu`, `profile-url`, `logout-url`, `csrf`, `profile-active`, `guest`, and text props (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`) with Spanish defaults. Pass them through Blade's `__()` to translate the layout, as the `csgt/ui` stub does; menu labels are already translated by `Menu::nodes()`.
+Props: `app-name`, `logo` (image URL), `user`, `menu`, `profile-url`, `logout-url`, `csrf`, `profile-active`, `guest`, `translations` (the messages of the current locale, see below) and optional text props (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`) that override a single text. Menu labels are already translated by `Menu::nodes()`.
+
+### Translations
+
+Texts follow Laravel's convention: the English string is the key (`Email Address`, `Log out`, `Search menu`, ...) and `lang/<locale>.json` holds the translation; a missing key shows the key itself. Pass the locale's messages once, in the layout (the `csgt/ui` stub does this from `lang/<locale>.json`):
+
+```blade
+<csgt-layout :translations="{{ json_encode((object) $translations) }}"> ...
+```
+
+or `app.use(CsgtSidebar, { messages })`. Your own components can use `$t('Some key')` or `import { t } from "@csgt/sidebar/vue"`. The keys the package uses are listed in the CHANGELOG.
 
 Slots: `brand` (top of the sidebar; defaults to the `logo` image, or `app-name` as text when there is no logo; the top bar shows no app name), `header-actions` (right side of the top bar), `menu` (replaces the data-driven menu, e.g. for custom menu HTML), `sidebar-footer` (replaces the account menu), `title`, `breadcrumb`, `footer` (the whole footer; the `<footer>` element only renders when you fill it, so company, version and copyright text live in your Blade), and the default slot for page content. With `guest`, only the default slot renders, centered (login and similar pages).
 
@@ -76,7 +94,7 @@ The desktop collapse, mobile drawer, `inert` and `aria-expanded` handling live i
 
 `csgt-login`, `csgt-register`, `csgt-forgot-password`, `csgt-reset-password`, `csgt-confirm-password` and `csgt-verify-email` render the login-style screens with Bootstrap classes only (floating labels, a password show/hide button, an `alert` for status, a spinner on submit). They post a normal HTML form to your existing Laravel routes, so controllers and validation do not change. Inside `<csgt-layout guest>` they render as a split screen: a brand panel (logo or app name, optional `tagline`, optional `aside` slot) on the left from `lg` up, and a roomy left-aligned form on the right; below `lg` the brand sits above the form. Outside the guest layout (for example the verify page inside the app) they render as a centered card. The guest layout supplies the logo and app name.
 
-Props (all screens): `tagline`, `action`, `csrf`, `errors` (`(object) $errors->getMessages()`), `old` (`(object) old()`), `status`, `labels`, plus `forgot-url` / `register-url` (login), `login-url` (register, forgot), `token` / `email` (reset), `forgot-url` (confirm). `labels` is merged over Spanish defaults; the `csgt/ui` stubs build it with `__()`. Pass data with `{{ json_encode(...) }}` in double quotes, never `@json($x, FLAGS)`.
+Props (all screens): `tagline`, `action`, `csrf`, `errors` (`(object) $errors->getMessages()`), `old` (`(object) old()`), `status`, `labels`, plus `forgot-url` / `register-url` (login), `login-url` (register, forgot), `token` / `email` (reset), `forgot-url` (confirm). Texts come from the translations (see above); `labels` is optional and overrides single texts. Pass data with `{{ json_encode(...) }}` in double quotes, never `@json($x, FLAGS)`.
 
 ## Publish
 

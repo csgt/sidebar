@@ -1,3 +1,5 @@
+import { t } from "../i18n.js";
+
 // Shared props, labels and helpers for the auth screens.
 export const authProps = {
     action: { type: String, required: true },
@@ -11,35 +13,40 @@ export const authProps = {
     tagline: { type: String, default: "" },
 };
 
-// Spanish defaults. Apps translate by passing `labels` (the csgt/ui stub builds it with __()).
-export const defaultLabels = {
-    email: "Correo electrónico",
-    password: "Contraseña",
-    passwordConfirmation: "Confirmar contraseña",
-    name: "Nombre",
-    show: "Mostrar",
-    hide: "Ocultar",
-    login: "Iniciar sesión",
-    loginSubtitle: "Ingresa tus credenciales para continuar.",
-    remember: "Recuérdame",
-    forgotPassword: "¿Olvidaste tu contraseña?",
-    noAccount: "¿No tienes una cuenta?",
-    register: "Registro",
-    registerSubtitle: "Crea tu cuenta.",
-    haveAccount: "¿Ya tienes una cuenta?",
-    resetPassword: "Reiniciar contraseña",
-    resetSubtitle: "Ingresa tu correo y te enviaremos un enlace para reiniciar tu contraseña.",
-    sendLink: "Enviar enlace de reinicio",
-    backToLogin: "Volver a iniciar sesión",
-    confirmPassword: "Confirmar contraseña",
-    confirmText: "Por favor confirma tu contraseña antes de continuar.",
-    verifyTitle: "Verifica tu correo electrónico",
-    verifyText: "Antes de continuar, revisa tu correo para encontrar el enlace de verificación.",
-    resend: "Reenviar correo de verificación",
+// Laravel-style translation keys (English source strings, translated in `lang/<locale>.json`).
+const labelKeys = {
+    email: "Email Address",
+    password: "Password",
+    passwordConfirmation: "Confirm Password",
+    name: "Name",
+    show: "Show",
+    hide: "Hide",
+    login: "Login",
+    loginSubtitle: "Enter your credentials to continue.",
+    remember: "Remember Me",
+    forgotPassword: "Forgot Your Password?",
+    noAccount: "Don't have an account?",
+    register: "Register",
+    registerSubtitle: "Create your account.",
+    haveAccount: "Already have an account?",
+    resetPassword: "Reset Password",
+    resetSubtitle: "Enter your email and we will send you a link to reset your password.",
+    sendLink: "Send Password Reset Link",
+    backToLogin: "Back to login",
+    confirmPassword: "Confirm Password",
+    confirmText: "Please confirm your password before continuing.",
+    verifyTitle: "Verify Your Email Address",
+    verifyText: "Before proceeding, please check your email for a verification link.",
+    resend: "Resend verification email",
 };
 
+// Each text comes from the `labels` prop when given, otherwise from the app's translations (`t()`).
 export function mergeLabels(labels) {
-    return { ...defaultLabels, ...labels };
+    const merged = {};
+    Object.keys(labelKeys).forEach((name) => {
+        merged[name] = labels && labels[name] != null ? labels[name] : t(labelKeys[name]);
+    });
+    return merged;
 }
 
 export function firstError(errors, key) {

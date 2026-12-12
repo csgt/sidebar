@@ -26,11 +26,11 @@ describe("CsgtAccountMenu", () => {
         expect(a.attributes("aria-current")).toBe("page");
         expect(a.attributes("href")).toBe("/profile");
     });
-    it("shows name and email, and default Spanish labels", () => {
+    it("shows name and email, and default (English) labels", () => {
         const w = mount(CsgtAccountMenu, { props });
         expect(w.text()).toContain("ana pérez");
         expect(w.text()).toContain("a@x.com");
-        expect(w.text()).toContain("Perfil");
-        expect(w.text()).toContain("Cerrar sesión");
+        expect(w.text()).toContain("Profile");
+        expect(w.text()).toContain("Log out");
     });
 });

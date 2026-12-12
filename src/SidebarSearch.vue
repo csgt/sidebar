@@ -6,8 +6,8 @@
                 ref="toggle"
                 type="button"
                 class="btn csgt-sidebar-search-toggle"
-                :aria-label="expanded ? closeLabel : label"
-                :title="expanded ? closeLabel : label"
+                :aria-label="expanded ? texts.close : texts.label"
+                :title="expanded ? texts.close : texts.label"
                 :aria-expanded="String(expanded)"
                 :aria-controls="controls + '-search'"
                 @click="toggleSearch"
@@ -18,39 +18,50 @@
         </div>
         <div v-show="!compact || expanded" :id="controls + '-search'" :class="compact ? 'mt-2' : 'mb-3'" role="search">
             <label class="d-block">
-                <span class="visually-hidden">{{ label }}</span>
+                <span class="visually-hidden">{{ texts.label }}</span>
                 <input
                     ref="input"
                     :value="modelValue"
                     type="search"
                     :class="compact ? 'form-control rounded-3' : 'form-control form-control-sm'"
-                    :placeholder="label"
+                    :placeholder="texts.label"
                     :aria-controls="controls"
                     @input="$emit('update:modelValue', $event.target.value)"
                 >
             </label>
             <div role="status">
-                <div v-if="noResults" class="mt-2 small text-body-secondary">{{ emptyMessage }}</div>
+                <div v-if="noResults" class="mt-2 small text-body-secondary">{{ texts.empty }}</div>
             </div>
         </div>
     </div>
 </template>
 
 <script>
+import { t } from "./i18n.js";
+
 export default {
     name: "SidebarSearch",
     props: {
         modelValue: { type: String, default: "" },
         controls: { type: String, required: true },
-        label: { type: String, default: "Buscar en el menú" },
-        closeLabel: { type: String, default: "Cerrar búsqueda" },
-        emptyMessage: { type: String, default: "No hay elementos que coincidan." },
+        label: { type: String, default: "" },
+        closeLabel: { type: String, default: "" },
+        emptyMessage: { type: String, default: "" },
         noResults: { type: Boolean, default: false },
         compact: { type: Boolean, default: false },
     },
     emits: ["update:modelValue"],
     data() {
         return { expanded: false };
+    },
+    computed: {
+        texts() {
+            return {
+                label: this.label || t("Search menu"),
+                close: this.closeLabel || t("Close search"),
+                empty: this.emptyMessage || t("No matching items."),
+            };
+        },
     },
     methods: {
         toggleSearch() {

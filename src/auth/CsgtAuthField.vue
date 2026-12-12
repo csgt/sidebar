@@ -21,8 +21,8 @@
                 v-if="isPassword"
                 type="button"
                 class="btn btn-light border rounded-end-3"
-                :aria-label="visible ? hideLabel : showLabel"
-                :title="visible ? hideLabel : showLabel"
+                :aria-label="visible ? hideText : showText"
+                :title="visible ? hideText : showText"
                 :aria-pressed="String(visible)"
                 :aria-controls="id"
                 @click="visible = !visible"
@@ -33,6 +33,8 @@
 </template>
 
 <script>
+import { t } from "../i18n.js";
+
 export default {
     name: "CsgtAuthField",
     props: {
@@ -44,14 +46,20 @@ export default {
         autocomplete: { type: String, default: "off" },
         autofocus: { type: Boolean, default: false },
         required: { type: Boolean, default: true },
-        showLabel: { type: String, default: "Mostrar" },
-        hideLabel: { type: String, default: "Ocultar" },
+        showLabel: { type: String, default: "" },
+        hideLabel: { type: String, default: "" },
     },
     emits: ["update:modelValue"],
     data() {
         return { visible: false };
     },
     computed: {
+        showText() {
+            return this.showLabel || t("Show");
+        },
+        hideText() {
+            return this.hideLabel || t("Hide");
+        },
         id() {
             return "auth-" + this.name;
         },

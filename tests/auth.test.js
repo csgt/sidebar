@@ -57,12 +57,12 @@ describe("shared card and form behavior (via CsgtLogin)", () => {
         const toggle = w.find("button[aria-pressed]");
         expect(w.find("input[name=password]").attributes("type")).toBe("password");
         expect(toggle.text()).toBe("");
-        expect(toggle.attributes("aria-label")).toBe("Mostrar");
+        expect(toggle.attributes("aria-label")).toBe("Show");
         expect(toggle.find("i").classes()).toEqual(expect.arrayContaining(["fas", "fa-eye"]));
         expect(toggle.find("i").classes()).not.toContain("fa-eye-slash");
         await toggle.trigger("click");
         expect(w.find("input[name=password]").attributes("type")).toBe("text");
-        expect(toggle.attributes("aria-label")).toBe("Ocultar");
+        expect(toggle.attributes("aria-label")).toBe("Hide");
         expect(toggle.attributes("aria-pressed")).toBe("true");
         expect(toggle.find("i").classes()).toContain("fa-eye-slash");
     });
@@ -81,10 +81,10 @@ describe("shared card and form behavior (via CsgtLogin)", () => {
         expect(icons[0].getAttribute("data-icon")).toBe("eye-slash");
         w.unmount();
     });
-    it("overrides labels with the labels prop and keeps Spanish defaults otherwise", () => {
+    it("overrides labels with the labels prop and falls back to the English key otherwise", () => {
         const w = mount(CsgtLogin, { props: { ...base, labels: { email: "Email" } } });
         expect(w.text()).toContain("Email");
-        expect(w.text()).toContain("Contraseña");
+        expect(w.text()).toContain("Password");
     });
     it("focuses the first field", () => {
         expect(mount(CsgtLogin, { props: base }).find("input[name=email]").attributes("autofocus")).toBeDefined();
@@ -145,7 +145,7 @@ describe("other auth screens", () => {
 describe("registration", () => {
     it("install registers the auth components", () => {
         const names = [];
-        install({ component: (n) => names.push(n) });
+        install({ component: (n) => names.push(n), config: { globalProperties: {} } });
         for (const n of ["csgt-login", "csgt-register", "csgt-forgot-password", "csgt-reset-password", "csgt-confirm-password", "csgt-verify-email"]) {
             expect(names).toContain(n);
         }

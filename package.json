@@ -1,6 +1,6 @@
 {
     "name": "@csgt/sidebar",
-    "version": "5.0.0",
+    "version": "5.1.0",
     "description": "Bootstrap 5.3 sidebar and Vue 3 layout shell for CSGT apps",
     "keywords": [
         "sidebar",

@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.1.0
+
+### Added
+- Translations follow Laravel's convention. Components call `t('Email Address')` (also `$t` in templates), which looks the English source string up in the messages of the current locale and returns the key itself when there is none, like `__()`. Pass the messages to `<csgt-layout :translations="...">` (the guest layout too, so the auth screens are translated), or to `app.use(CsgtSidebar, { messages })`. `t` and `setMessages` are exported.
+- The `csgt/ui` stubs fill `translations` from `lang/<locale>.json`, so all texts live in the same Laravel lang files and no `labels` or `*-label` props are needed any more.
+
+### Changed
+- Default texts are now the English keys instead of Spanish: an app that passes no `translations` and no label props shows English. Apps scaffolded with `ui:auth` already have the Spanish translations in `lang/es.json`.
+- Translation keys used by the package: `Menu`, `Main menu`, `Close menu`, `Search menu`, `Close search`, `No matching items.`, `Profile`, `Log out`, `Show`, `Hide`, plus the auth texts (`Email Address`, `Password`, `Login`, `Register`, ...; see `src/auth/auth.js`).
+- The `*-label`, `empty-message` and `labels` props still work and take precedence over the translations.
+
 ## 5.0.0
 
 ### Added

@@ -132,7 +132,7 @@ describe("CsgtLayout", () => {
         expect(w.find("#app-sidebar-menu").text()).toContain("Roles");
         expect(w.find("#app-sidebar-menu").text()).not.toContain("Usuarios");
         await input.setValue("zzz");
-        expect(w.find("[role=status]").text()).toContain("No hay elementos");
+        expect(w.find("[role=status]").text()).toContain("No matching items.");
     });
     it("renders no footer element unless the footer slot is used", () => {
         expect(make().find("footer").exists()).toBe(false);
@@ -147,7 +147,7 @@ describe("CsgtLayout", () => {
     });
     it("install registers the components globally", () => {
         const names = [];
-        install({ component: (n) => names.push(n) });
+        install({ component: (n) => names.push(n), config: { globalProperties: {} } });
         expect(names).toEqual(expect.arrayContaining(["csgt-layout", "csgt-menu", "csgt-account-menu", "sidebar-search"]));
     });
 });

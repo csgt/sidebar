@@ -10,7 +10,7 @@
             :class="{ 'csgt-sidebar-collapsed': collapsed }"
             :inert="isInert ? '' : null"
             tabindex="-1"
-            :aria-label="menuLabel"
+            :aria-label="texts.menu"
             data-bs-theme="dark"
         >
             <div class="offcanvas-header csgt-sidebar-header d-flex align-items-center flex-shrink-0 border-bottom px-3 py-2">
@@ -19,9 +19,9 @@
                     compact
                     class="d-block w-100"
                     controls="app-sidebar-menu"
-                    :label="searchLabel"
-                    :close-label="closeSearchLabel"
-                    :empty-message="emptyMessage"
+                    :label="texts.search"
+                    :close-label="texts.closeSearch"
+                    :empty-message="texts.empty"
                     :no-results="noResults"
                 >
                     <div class="offcanvas-title fs-6 fw-semibold text-body me-auto" id="app-sidebar-title">
@@ -36,13 +36,13 @@
                             class="btn-close d-lg-none m-0 p-2"
                             data-bs-dismiss="offcanvas"
                             data-bs-target="#app-sidebar"
-                            :aria-label="closeMenuLabel"
+                            :aria-label="texts.closeMenu"
                         ></button>
                     </template>
                 </SidebarSearch>
             </div>
             <div class="offcanvas-body d-block flex-grow-1 overflow-auto p-2">
-                <nav :aria-label="mainMenuLabel">
+                <nav :aria-label="texts.mainMenu">
                     <slot name="menu">
                         <CsgtMenu id="app-sidebar-menu" :nodes="filtered" :force-open="query.trim() !== ''" />
                     </slot>
@@ -56,8 +56,8 @@
                     :logout-url="logoutUrl"
                     :csrf="csrf"
                     :profile-active="profileActive"
-                    :profile-label="profileLabel"
-                    :logout-label="logoutLabel"
+                    :profile-label="texts.profile"
+                    :logout-label="texts.logout"
                 />
             </slot>
         </aside>
@@ -71,7 +71,7 @@
                         class="navbar-toggler csgt-sidebar-toggle me-2"
                         type="button"
                         aria-controls="app-sidebar"
-                        :aria-label="menuLabel"
+                        :aria-label="texts.menu"
                         :aria-expanded="String(expanded)"
                         @click="toggleSidebar"
                     >
@@ -111,6 +111,7 @@ import CsgtMenu from "./CsgtMenu.vue";
 import CsgtAccountMenu from "./CsgtAccountMenu.vue";
 import SidebarSearch from "./SidebarSearch.vue";
 import { filterNodes } from "./menu.js";
+import { t, setMessages } from "./i18n.js";
 
 export default {
     name: "CsgtLayout",
@@ -125,23 +126,46 @@ export default {
         csrf: { type: String, default: "" },
         profileActive: { type: Boolean, default: false },
         guest: { type: Boolean, default: false },
-        menuLabel: { type: String, default: "Menú" },
-        mainMenuLabel: { type: String, default: "Menú principal" },
-        closeMenuLabel: { type: String, default: "Cerrar menú" },
-        searchLabel: { type: String, default: "Buscar en el menú" },
-        closeSearchLabel: { type: String, default: "Cerrar búsqueda" },
-        emptyMessage: { type: String, default: "No hay elementos que coincidan." },
-        profileLabel: { type: String, default: "Perfil" },
-        logoutLabel: { type: String, default: "Cerrar sesión" },
+        translations: { type: Object, default: null },
+        menuLabel: { type: String, default: "" },
+        mainMenuLabel: { type: String, default: "" },
+        closeMenuLabel: { type: String, default: "" },
+        searchLabel: { type: String, default: "" },
+        closeSearchLabel: { type: String, default: "" },
+        emptyMessage: { type: String, default: "" },
+        profileLabel: { type: String, default: "" },
+        logoutLabel: { type: String, default: "" },
     },
     provide() {
         // Lets the auth screens (rendered inside the guest layout) show the logo / app name.
         return { csgtBrand: computed(() => ({ appName: this.appName, logo: this.logo, guest: this.guest })) };
     },
+    watch: {
+        translations: {
+            immediate: true,
+            handler(value) {
+                if (value) {
+                    setMessages(value);
+                }
+            },
+        },
+    },
     data() {
         return { query: "", collapsed: false, desktop: true, drawerOpen: false };
     },
     computed: {
+        texts() {
+            return {
+                menu: this.menuLabel || t("Menu"),
+                mainMenu: this.mainMenuLabel || t("Main menu"),
+                closeMenu: this.closeMenuLabel || t("Close menu"),
+                search: this.searchLabel || t("Search menu"),
+                closeSearch: this.closeSearchLabel || t("Close search"),
+                empty: this.emptyMessage || t("No matching items."),
+                profile: this.profileLabel || t("Profile"),
+                logout: this.logoutLabel || t("Log out"),
+            };
+        },
         filtered() {
             return filterNodes(this.menu, this.query);
         },

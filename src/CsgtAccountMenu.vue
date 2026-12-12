@@ -25,14 +25,14 @@
                         :class="{ active: profileActive }"
                         :aria-current="profileActive ? 'page' : null"
                     >
-                        <i class="fas fa-user fa-fw" aria-hidden="true"></i><span>{{ profileLabel }}</span>
+                        <i class="fas fa-user fa-fw" aria-hidden="true"></i><span>{{ texts.profile }}</span>
                     </a>
                 </li>
                 <li>
                     <form :action="logoutUrl" method="post">
                         <input type="hidden" name="_token" :value="csrf">
                         <button type="submit" class="dropdown-item d-flex align-items-center gap-2">
-                            <i class="fas fa-sign-out-alt fa-fw" aria-hidden="true"></i><span>{{ logoutLabel }}</span>
+                            <i class="fas fa-sign-out-alt fa-fw" aria-hidden="true"></i><span>{{ texts.logout }}</span>
                         </button>
                     </form>
                 </li>
@@ -42,6 +42,8 @@
 </template>
 
 <script>
+import { t } from "./i18n.js";
+
 export default {
     name: "CsgtAccountMenu",
     props: {
@@ -49,11 +51,17 @@ export default {
         profileUrl: { type: String, default: "/profile" },
         logoutUrl: { type: String, default: "/logout" },
         csrf: { type: String, default: "" },
-        profileLabel: { type: String, default: "Perfil" },
-        logoutLabel: { type: String, default: "Cerrar sesión" },
+        profileLabel: { type: String, default: "" },
+        logoutLabel: { type: String, default: "" },
         profileActive: { type: Boolean, default: false },
     },
     computed: {
+        texts() {
+            return {
+                profile: this.profileLabel || t("Profile"),
+                logout: this.logoutLabel || t("Log out"),
+            };
+        },
         initial() {
             const name = String(this.user.name ?? "").trim();
             return name ? name.charAt(0).toUpperCase() : "?";
