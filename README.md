@@ -66,9 +66,9 @@ Pass the data with `{{ json_encode(...) }}` inside double quotes, as above, so B
 
 Menu nodes are `{label, icon, url, active, children}`; `Menu::nodes()` from `csgt/utils` builds them (the server decides which leaf is `active`; Vue opens its ancestors). Labels render as text.
 
-Props: `app-name`, `user`, `menu`, `profile-url`, `logout-url`, `csrf`, `profile-active`, `guest`, and text props (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`) with Spanish defaults. Pass them through Blade's `__()` to translate the layout, as the `csgt/ui` stub does; menu labels are already translated by `Menu::nodes()`.
+Props: `app-name`, `logo` (image URL), `user`, `menu`, `profile-url`, `logout-url`, `csrf`, `profile-active`, `guest`, and text props (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`) with Spanish defaults. Pass them through Blade's `__()` to translate the layout, as the `csgt/ui` stub does; menu labels are already translated by `Menu::nodes()`.
 
-Slots: `brand`, `header-actions`, `sidebar-header`, `menu` (replaces the data-driven menu, e.g. for custom menu HTML), `sidebar-footer` (replaces the account menu), `title`, `breadcrumb`, `footer` (the whole footer; the `<footer>` element only renders when you fill it, so company, version and copyright text live in your Blade), and the default slot for page content. With `guest`, only the default slot renders, centered (login and similar pages).
+Slots: `brand` (top of the sidebar; defaults to the `logo` image, or `app-name` as text when there is no logo; the top bar shows no app name), `header-actions` (right side of the top bar), `menu` (replaces the data-driven menu, e.g. for custom menu HTML), `sidebar-footer` (replaces the account menu), `title`, `breadcrumb`, `footer` (the whole footer; the `<footer>` element only renders when you fill it, so company, version and copyright text live in your Blade), and the default slot for page content. With `guest`, only the default slot renders, centered (login and similar pages).
 
 The desktop collapse, mobile drawer, `inert` and `aria-expanded` handling live inside the component; no app-side script is needed.
 

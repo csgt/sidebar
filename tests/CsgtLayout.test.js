@@ -27,7 +27,7 @@ const make = (extra = {}) => mount(CsgtLayout, { props, ...extra });
 describe("CsgtLayout", () => {
     it("renders brand, menu, account and default slot inside main", () => {
         const w = make({ slots: { default: "<p id='page'>page</p>" } });
-        expect(w.find(".navbar-brand").text()).toBe("Mi App");
+        expect(w.find("aside .offcanvas-title").text()).toBe("Mi App");
         expect(w.find("#app-sidebar-menu").text()).toContain("Usuarios");
         expect(w.find(".csgt-sidebar-account").exists()).toBe(true);
         expect(w.find("main #page").exists()).toBe(true);
@@ -40,7 +40,30 @@ describe("CsgtLayout", () => {
             },
         });
         for (const id of ["t", "b", "br", "ha", "f"]) expect(w.find("#" + id).exists()).toBe(true);
-        expect(w.find(".navbar-brand").exists()).toBe(false);
+        expect(w.find("aside #br").exists()).toBe(true);
+        expect(w.find("aside .offcanvas-title").text()).toBe("BR");
+    });
+    it("shows the app name in the sidebar header and not in the top bar", () => {
+        const w = make();
+        expect(w.find("aside .offcanvas-title").text()).toBe("Mi App");
+        expect(w.find("header").text()).not.toContain("Mi App");
+        expect(w.find("header .navbar-brand").exists()).toBe(false);
+    });
+    it("shows the logo image instead of the name when a logo is given", () => {
+        const w = make({ props: { ...props, logo: "/img/logo.svg" } });
+        const img = w.find("aside .offcanvas-title img");
+        expect(img.attributes("src")).toBe("/img/logo.svg");
+        expect(img.attributes("alt")).toBe("Mi App");
+        expect(w.find("aside .offcanvas-title").text()).toBe("");
+    });
+    it("labels the sidebar with the menu label", () => {
+        const aside = make({ props: { ...props, menuLabel: "Menu" } }).find("aside");
+        expect(aside.attributes("aria-label")).toBe("Menu");
+        expect(aside.attributes("aria-labelledby")).toBeUndefined();
+    });
+    it("keeps header-actions on the right of the top bar", () => {
+        const w = make({ slots: { "header-actions": "<i id='ha'>HA</i>" } });
+        expect(w.find("header .ms-auto #ha").exists()).toBe(true);
     });
     it("replaces the menu with the menu slot", () => {
         const w = make({ slots: { menu: "<p id='custom'>x</p>" } });

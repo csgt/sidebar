@@ -3,12 +3,14 @@
 ## 5.0.0
 
 ### Added
-- `<csgt-layout>`: the whole app shell (sidebar, menu search, account menu, header, content area, footer) as one Vue 3 component, with slots `brand`, `header-actions`, `sidebar-header`, `menu`, `sidebar-footer`, `title`, `breadcrumb`, `footer` and a default slot. `guest` renders only the default slot, centered.
+- `<csgt-layout>`: the whole app shell (sidebar, menu search, account menu, header, content area, footer) as one Vue 3 component, with slots `brand`, `header-actions`, `menu`, `sidebar-footer`, `title`, `breadcrumb`, `footer` and a default slot. `guest` renders only the default slot, centered.
 - `CsgtMenu`, a menu rendered from data (`{label, icon, url, active, children}`, as returned by `Csgt\Utils\Menu::nodes()`), and `CsgtAccountMenu`.
 - The desktop collapse, mobile drawer, `inert` and `aria-expanded` handling now live inside the component; apps no longer carry that script in `resources/js/app.js`.
+- `logo` prop (image URL) for the sidebar header.
 - Text props with Spanish defaults (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`); pass them through `__()` to translate.
 
 ### Changed (breaking)
+- The sidebar header shows the `logo` image, or `app-name` as a fallback, in place of the "Menú" title (customize with the `brand` slot). The top bar no longer shows the app name. The sidebar is labelled with `menu-label` via `aria-label`.
 - Vue 2 is no longer supported (`vue ^3.3.0` peer dependency).
 - `@csgt/sidebar/vue` now exports a plugin (default, `app.use(...)`) and the components `CsgtLayout`, `CsgtMenu`, `CsgtAccountMenu` and `SidebarSearch`, instead of a bare `SidebarSearch`.
 - `SidebarSearch` takes `v-model` and `controls` (instead of `menu-id`) and filters data instead of reading the DOM.

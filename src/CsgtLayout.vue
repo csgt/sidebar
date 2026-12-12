@@ -10,7 +10,7 @@
             :class="{ 'csgt-sidebar-collapsed': collapsed }"
             :inert="isInert ? '' : null"
             tabindex="-1"
-            aria-labelledby="app-sidebar-title"
+            :aria-label="menuLabel"
             data-bs-theme="dark"
         >
             <div class="offcanvas-header d-flex flex-shrink-0 border-bottom px-3 py-2">
@@ -24,9 +24,12 @@
                     :empty-message="emptyMessage"
                     :no-results="noResults"
                 >
-                    <slot name="sidebar-header">
-                        <h2 class="offcanvas-title fs-6 fw-semibold text-body me-auto" id="app-sidebar-title">{{ menuLabel }}</h2>
-                    </slot>
+                    <div class="offcanvas-title fs-6 fw-semibold text-body me-auto" id="app-sidebar-title">
+                        <slot name="brand">
+                            <img v-if="logo" :src="logo" :alt="appName" class="d-block img-fluid" style="max-height: 2rem">
+                            <template v-else>{{ appName }}</template>
+                        </slot>
+                    </div>
                     <template #actions>
                         <button
                             type="button"
@@ -74,10 +77,9 @@
                     >
                         <span class="navbar-toggler-icon"></span>
                     </button>
-                    <slot name="brand">
-                        <span class="navbar-brand fw-light me-auto">{{ appName }}</span>
-                    </slot>
-                    <slot name="header-actions"></slot>
+                    <div class="ms-auto d-flex align-items-center gap-2">
+                        <slot name="header-actions"></slot>
+                    </div>
                 </div>
             </header>
             <main class="flex-grow-1">
@@ -114,6 +116,7 @@ export default {
     components: { CsgtMenu, CsgtAccountMenu, SidebarSearch },
     props: {
         appName: { type: String, default: "" },
+        logo: { type: String, default: "" },
         user: { type: Object, default: null },
         menu: { type: Array, default: () => [] },
         profileUrl: { type: String, default: "/profile" },
