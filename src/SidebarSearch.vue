@@ -1,18 +1,36 @@
 <template>
-    <div class="mb-3" role="search">
-        <label class="d-block">
-            <span class="visually-hidden">{{ label }}</span>
-            <input
-                v-model="query"
-                type="search"
-                class="form-control form-control-sm"
-                :placeholder="label"
-                :aria-controls="menuId"
-                @keydown.esc="clearWithEscape"
+    <div @keydown.esc="handleEscape">
+        <div v-if="compact" class="d-flex align-items-center justify-content-end gap-2">
+            <slot></slot>
+            <button
+                ref="toggle"
+                type="button"
+                class="btn csgt-sidebar-search-toggle"
+                :aria-label="expanded ? closeLabel : label"
+                :title="expanded ? closeLabel : label"
+                :aria-expanded="String(expanded)"
+                :aria-controls="menuId + '-search'"
+                @click="toggleSearch"
             >
-        </label>
-        <div role="status">
-            <div v-if="noResults" class="mt-2 small text-body-secondary">{{ emptyMessage }}</div>
+                <span class="csgt-sidebar-search-icon" aria-hidden="true"></span>
+            </button>
+            <slot name="actions"></slot>
+        </div>
+        <div v-show="!compact || expanded" :id="menuId + '-search'" :class="compact ? 'mt-2' : 'mb-3'" role="search">
+            <label class="d-block">
+                <span class="visually-hidden">{{ label }}</span>
+                <input
+                    ref="input"
+                    v-model="query"
+                    type="search"
+                    :class="compact ? 'form-control rounded-3' : 'form-control form-control-sm'"
+                    :placeholder="label"
+                    :aria-controls="menuId"
+                >
+            </label>
+            <div role="status">
+                <div v-if="noResults" class="mt-2 small text-body-secondary">{{ emptyMessage }}</div>
+            </div>
         </div>
     </div>
 </template>
@@ -104,10 +122,12 @@ export default {
     props: {
         menuId: { type: String, required: true },
         label: { type: String, default: "Search menu" },
+        closeLabel: { type: String, default: "Close search" },
         emptyMessage: { type: String, default: "No matching menu items." },
+        compact: { type: Boolean, default: false },
     },
     data: function () {
-        return { query: "", noResults: false };
+        return { query: "", noResults: false, expanded: false };
     },
     watch: {
         query: function (value) {
@@ -145,8 +165,26 @@ export default {
             }
             this.noResults = false;
         },
-        clearWithEscape: function (event) {
-            if (this.query) {
+        toggleSearch: function () {
+            if (this.expanded) {
+                this.expanded = false;
+                this.query = "";
+                this.$refs.toggle.focus();
+                return;
+            }
+
+            this.expanded = true;
+            this.$nextTick(function () {
+                this.$refs.input.focus();
+            });
+        },
+        handleEscape: function (event) {
+            if (this.compact && this.expanded) {
+                event.preventDefault();
+                event.stopPropagation();
+                this.toggleSearch();
+            } else if (this.query) {
+                event.preventDefault();
                 event.stopPropagation();
                 this.query = "";
             }

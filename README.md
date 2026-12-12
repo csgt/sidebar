@@ -73,6 +73,8 @@ Import `SidebarSearch` from `@csgt/sidebar/vue` in an app with Vue 2.6+ or Vue 3
 
 Search checks labels at every level, including closed branches. Matches ignore case and accents. A matching section shows its descendants, and a matching link opens its ancestors. Clearing the field restores the previous expansion state. Pass `label` and `empty-message` to translate the field and its status.
 
+Pass `compact` to show an icon button that opens and focuses the search input. Place adjacent content, such as the account name, in the default slot. Press Escape or use the button again to close search, clear the filter and return focus to the button. Pass `close-label` to translate the close action.
+
 ## Publish
 
 Run `./dockerpublish.sh --dry-run` to preview the package using Docker. Run `./dockerpublish.sh` to publish with an npm account that has publish access to the `@csgt` scope. Set `NPM_TOKEN` to authenticate with a token, or sign in when the script prompts you.
