@@ -61,6 +61,8 @@ Place the drawer alongside the page column. The `lg` breakpoint keeps the sideba
 
 Set `--csgt-sidebar-width` on the drawer to override its default width of `16rem`. Set `data-bs-theme="dark"` on the drawer for a dark color scheme. The menu markup comes from `csgt/menu` ^9.0.1: branch buttons toggle nested `ul.collapse` lists through Bootstrap Collapse, and the `<ul data-csgt-sidebar-menu>` is their accordion parent.
 
+Add `csgt-sidebar-toggle` to a Bootstrap `navbar-toggler` for a smaller hamburger button. In the flex layout above, toggling `csgt-sidebar-collapsed` on the drawer slides it in or out on desktop. Keep the toggle’s `aria-expanded` state and the drawer’s `inert` state in sync with the desktop state.
+
 ## Vue search
 
 Import `SidebarSearch` from `@csgt/sidebar/vue` in an app with Vue 2.6+ or Vue 3 and a single-file component compiler (`vue-loader` or `@vitejs/plugin-vue`). Place the component above the menu and pass the list's HTML ID as `menu-id`.
