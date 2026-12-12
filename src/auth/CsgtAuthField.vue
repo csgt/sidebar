@@ -20,7 +20,7 @@
             <button
                 v-if="isPassword"
                 type="button"
-                class="btn btn-outline-secondary"
+                class="btn btn-light border rounded-end-3"
                 :aria-pressed="String(visible)"
                 :aria-controls="id"
                 @click="visible = !visible"

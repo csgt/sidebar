@@ -1,5 +1,6 @@
 <template>
-    <CsgtAuthCard :title="t.resetPassword" :status="status" :app-name="appName" :logo="logo">
+    <CsgtAuthCard :title="t.resetPassword" :status="status" :app-name="appName" :logo="logo" :tagline="tagline">
+        <template v-if="$slots.aside" #aside><slot name="aside"></slot></template>
         <CsgtAuthForm :action="action" :csrf="csrf" :submit-label="t.resetPassword">
             <input type="hidden" name="token" :value="token">
             <CsgtAuthField v-model="emailValue" name="email" type="email" :label="t.email" :error="error('email')" autocomplete="email" autofocus />

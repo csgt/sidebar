@@ -1,5 +1,6 @@
 <template>
-    <CsgtAuthCard :title="t.register" :subtitle="t.registerSubtitle" :status="status" :app-name="appName" :logo="logo">
+    <CsgtAuthCard :title="t.register" :subtitle="t.registerSubtitle" :status="status" :app-name="appName" :logo="logo" :tagline="tagline">
+        <template v-if="$slots.aside" #aside><slot name="aside"></slot></template>
         <CsgtAuthForm :action="action" :csrf="csrf" :submit-label="t.register">
             <CsgtAuthField v-model="name" name="name" :label="t.name" :error="error('name')" autocomplete="name" autofocus />
             <CsgtAuthField v-model="email" name="email" type="email" :label="t.email" :error="error('email')" autocomplete="email" />

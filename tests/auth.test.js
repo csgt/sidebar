@@ -146,3 +146,35 @@ describe("brand from the guest layout", () => {
         expect(w.text()).not.toContain("Mi App");
     });
 });
+
+describe("split-screen design inside the guest layout", () => {
+    const host = (inner, attrs = 'app-name="Mi App" logo="/l.svg"') => ({ components: { CsgtLayout, CsgtLogin, CsgtVerifyEmail }, template: `<csgt-layout guest ${attrs}>${inner}</csgt-layout>` });
+    it("shows a brand panel (hidden below lg) with logo and app name next to the form", () => {
+        const w = mount(host('<csgt-login action="/login" tagline="Bienvenido" />'));
+        const panel = w.find(".bg-primary");
+        expect(panel.exists()).toBe(true);
+        expect(panel.classes()).toContain("d-none");
+        expect(panel.classes()).toContain("d-lg-flex");
+        expect(panel.find("img").attributes("src")).toBe("/l.svg");
+        expect(panel.text()).toContain("Bienvenido");
+        expect(w.find("form").exists()).toBe(true);
+    });
+    it("repeats the brand above the form for small screens", () => {
+        const w = mount(host('<csgt-login action="/login" />'));
+        expect(w.find(".d-lg-none img").exists()).toBe(true);
+    });
+    it("keeps h1 as the single page title and left-aligns it", () => {
+        const w = mount(host('<csgt-login action="/login" />'));
+        expect(w.findAll("h1")).toHaveLength(1);
+        expect(w.find("h1").classes()).not.toContain("text-center");
+    });
+    it("uses the aside slot in the brand panel", () => {
+        const w = mount(host('<csgt-login action="/login"><template #aside><p id="x">extra</p></template></csgt-login>'));
+        expect(w.find(".bg-primary #x").exists()).toBe(true);
+    });
+    it("stays a centered card without a panel outside the guest layout", () => {
+        const w = mount(CsgtLogin, { props: base });
+        expect(w.find(".bg-primary").exists()).toBe(false);
+        expect(w.find(".card").exists()).toBe(true);
+    });
+});

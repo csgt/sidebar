@@ -8,6 +8,7 @@ export const authProps = {
     labels: { type: Object, default: () => ({}) },
     appName: { type: String, default: "" },
     logo: { type: String, default: "" },
+    tagline: { type: String, default: "" },
 };
 
 // Spanish defaults. Apps translate by passing `labels` (the csgt/ui stub builds it with __()).

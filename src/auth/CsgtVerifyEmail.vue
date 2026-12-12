@@ -1,5 +1,6 @@
 <template>
-    <CsgtAuthCard :title="t.verifyTitle" :subtitle="t.verifyText" :status="status" :app-name="appName" :logo="logo">
+    <CsgtAuthCard :title="t.verifyTitle" :subtitle="t.verifyText" :status="status" :app-name="appName" :logo="logo" :tagline="tagline">
+        <template v-if="$slots.aside" #aside><slot name="aside"></slot></template>
         <CsgtAuthForm :action="action" :csrf="csrf" :submit-label="t.resend" />
     </CsgtAuthCard>
 </template>

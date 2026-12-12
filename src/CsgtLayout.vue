@@ -136,7 +136,7 @@ export default {
     },
     provide() {
         // Lets the auth screens (rendered inside the guest layout) show the logo / app name.
-        return { csgtBrand: computed(() => ({ appName: this.appName, logo: this.logo })) };
+        return { csgtBrand: computed(() => ({ appName: this.appName, logo: this.logo, guest: this.guest })) };
     },
     data() {
         return { query: "", collapsed: false, desktop: true, drawerOpen: false };

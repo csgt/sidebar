@@ -1,5 +1,6 @@
 <template>
-    <CsgtAuthCard :title="t.confirmPassword" :subtitle="t.confirmText" :status="status" :app-name="appName" :logo="logo">
+    <CsgtAuthCard :title="t.confirmPassword" :subtitle="t.confirmText" :status="status" :app-name="appName" :logo="logo" :tagline="tagline">
+        <template v-if="$slots.aside" #aside><slot name="aside"></slot></template>
         <CsgtAuthForm :action="action" :csrf="csrf" :submit-label="t.confirmPassword">
             <CsgtAuthField v-model="password" name="password" type="password" :label="t.password" :error="error('password')" autocomplete="current-password" autofocus :show-label="t.show" :hide-label="t.hide" />
         </CsgtAuthForm>
