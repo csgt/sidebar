@@ -1,6 +1,6 @@
 # CSGT Sidebar
 
-A responsive Bootstrap 5.3 sidebar for menus rendered by `Csgt\Utils\Menu::menu()` (`csgt/menu` ^9.0.1). The server renders the final markup, with Bootstrap Collapse attributes, carets and open ancestors of the active link, so the package ships styles and an optional search component and no menu script.
+A responsive Bootstrap 5.3 sidebar and Vue 3 layout shell for CSGT apps. `<csgt-layout>` renders the sidebar, menu search, account menu, header, content area and footer from a JSON menu (`Csgt\Utils\Menu::nodes()`), with a slot for every region.
 
 ## JavaScript and CSS
 
@@ -30,50 +30,49 @@ The compatibility files handle the CSGT `app-wrapper` shell, legacy sidebar togg
 
 If only your role editor still uses the legacy `card-tools` and `btn-tool` classes, import `@csgt/sidebar/compat.css` in place of `@csgt/sidebar/sidebar.css`. The stylesheet will style those controls without initializing the legacy layout.
 
-## Blade layout
+## Vue layout (v5)
 
-Place the drawer alongside the page column. The `lg` breakpoint keeps the sidebar visible on desktop and puts it behind a toggle on smaller screens.
+v5 is Vue 3 only and replaces the hand-written Blade layout with one component. The server sends data (the menu tree and the user) and Vue renders everything: sidebar, search, account menu, header, content area and footer.
+
+```js
+import "bootstrap";
+import "@csgt/sidebar/bootstrap.css";
+import "@csgt/sidebar/sidebar.css";
+import { createApp } from "vue";
+import CsgtSidebar from "@csgt/sidebar/vue";
+
+const app = createApp();
+app.use(CsgtSidebar); // registers csgt-layout, csgt-menu, csgt-account-menu, sidebar-search
+app.mount("#app");
+```
 
 ```blade
-<div class="d-lg-flex min-vh-100">
-    <aside class="csgt-sidebar offcanvas-lg offcanvas-start sticky-lg-top d-lg-flex flex-lg-column flex-shrink-0 bg-body-secondary"
-        id="sidebar" tabindex="-1" aria-labelledby="sidebar-title">
-        <div class="offcanvas-header">
-            <h2 class="offcanvas-title fs-5" id="sidebar-title">Menu</h2>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
-                data-bs-target="#sidebar" aria-label="Close menu"></button>
-        </div>
-        <div class="offcanvas-body d-block flex-grow-1 overflow-auto p-3">
-            <nav aria-label="Main navigation">
-                <ul data-csgt-sidebar-menu>
-                    {!! \Csgt\Utils\Menu::menu() !!}
-                </ul>
-            </nav>
-        </div>
-    </aside>
-    <div class="flex-grow-1">
-        <button type="button" class="btn btn-outline-secondary d-lg-none"
-            data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar">Menu</button>
-        <main>@yield('content')</main>
-    </div>
+<div id="app">
+  <csgt-layout app-name="{{ config('app.name') }}"
+      :user='@json(auth()->user()->only("name", "email"), JSON_HEX_APOS | JSON_HEX_QUOT)'
+      :menu='@json(\Csgt\Utils\Menu::nodes(), JSON_HEX_APOS | JSON_HEX_QUOT)'
+      profile-url="{{ route('profile.index') }}" logout-url="{{ route('logout') }}" csrf="{{ csrf_token() }}">
+    <template #title>@yield('title')</template>
+    <template #breadcrumb>@yield('breadcrumb')</template>
+    @yield('content')
+  </csgt-layout>
 </div>
 ```
 
-Set `--csgt-sidebar-width` on the drawer to override its default width of `16rem`. Set `data-bs-theme="dark"` on the drawer for a dark color scheme. The menu markup comes from `csgt/menu` ^9.0.1: branch buttons toggle nested `ul.collapse` lists through Bootstrap Collapse, and the `<ul data-csgt-sidebar-menu>` is their accordion parent.
+Menu nodes are `{label, icon, url, active, children}`; `Menu::nodes()` from `csgt/utils` builds them (the server decides which leaf is `active`; Vue opens its ancestors). Labels render as text.
 
-Add `csgt-sidebar-toggle` to a Bootstrap `navbar-toggler` for a smaller hamburger button. In the flex layout above, toggling `csgt-sidebar-collapsed` on the drawer slides it in or out on desktop. Keep the toggle’s `aria-expanded` state and the drawer’s `inert` state in sync with the desktop state.
+Props: `app-name`, `user`, `menu`, `profile-url`, `logout-url`, `csrf`, `profile-active`, `guest`, `company`, `company-url`, `version`, `year`, and text props (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`, `rights-label`, `version-label`) with Spanish defaults.
 
-## Vue search
+Slots: `brand`, `header-actions`, `sidebar-header`, `menu` (replaces the data-driven menu, e.g. for custom menu HTML), `sidebar-footer` (replaces the account menu), `title`, `breadcrumb`, `footer`, and the default slot for page content. With `guest`, only the default slot renders, centered (login and similar pages).
 
-Import `SidebarSearch` from `@csgt/sidebar/vue` in an app with Vue 2.6+ or Vue 3 and a single-file component compiler (`vue-loader` or `@vitejs/plugin-vue`). Place the component above the menu and pass the list's HTML ID as `menu-id`.
+The desktop collapse, mobile drawer, `inert` and `aria-expanded` handling live inside the component; no app-side script is needed.
 
-```vue
-<SidebarSearch menu-id="sidebar-menu" />
-```
+### Upgrading from v4
 
-Search checks labels at every level, including closed branches. Matches ignore case and accents. A matching section shows its descendants, and a matching link opens its ancestors. Clearing the field restores the previous expansion state. Pass `label` and `empty-message` to translate the field and its status.
-
-Pass `compact` to show an icon button that opens and focuses the search input. Place adjacent content, such as the account name, in the default slot. Press Escape or use the button again to close search, clear the filter and return focus to the button. Pass `close-label` to translate the close action.
+- Vue 2 is no longer supported.
+- `SidebarSearch` takes `v-model` and `controls` instead of `menu-id` and no longer reads the DOM; use it through `csgt-layout` unless you build your own shell.
+- `import ... from "@csgt/sidebar/vue"` now exports the plugin and the components (`CsgtLayout`, `CsgtMenu`, `CsgtAccountMenu`, `SidebarSearch`), not a bare `SidebarSearch`.
+- Replace `Menu::menu()` HTML and the Blade sidebar with `Menu::nodes()` and `<csgt-layout>`. The compat files (`./compat`, `./compat.css`) are unchanged.
 
 ## Publish
 
