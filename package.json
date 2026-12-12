@@ -24,6 +24,7 @@
         "./compat.css": "./src/compat.css",
         "./plugins": "./src/plugins.js",
         "./sidebar.css": "./src/sidebar.css",
+        "./sidebar": "./src/sidebar.css",
         "./vue": "./src/index.js",
         "./layout": "./src/CsgtLayout.vue"
     },

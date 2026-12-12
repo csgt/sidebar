@@ -17,4 +17,5 @@
 - The menu is no longer server-rendered HTML. Replace `Menu::menu()` and the Blade sidebar with `Menu::nodes()` and `<csgt-layout>`. Use the `menu` slot if you must keep custom menu HTML.
 - The footer is a single `footer` slot: there are no `company`, `company-url`, `version` or `year` props. Put the copyright and version text in your Blade.
 - Pass `user` and `menu` with `{{ json_encode(...) }}` inside double quotes. Do not use `@json($x, FLAGS)`: it replaces Blade's default escape flags and can let an `&quot;` in a name or label execute code in Vue's template compiler.
+- New `@csgt/sidebar/sidebar` export (same file as `sidebar.css`) so a Sass entry can `@import '@csgt/sidebar/sidebar'` and have it inlined after Bootstrap. Importing it with the `.css` extension makes Sass hoist it above Bootstrap.
 - The `./compat` and `./compat.css` files are unchanged.
