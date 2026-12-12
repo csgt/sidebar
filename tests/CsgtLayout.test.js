@@ -65,6 +65,11 @@ describe("CsgtLayout", () => {
         const w = make({ slots: { "header-actions": "<i id='ha'>HA</i>" } });
         expect(w.find("header .ms-auto #ha").exists()).toBe(true);
     });
+    it("uses compact padding around the menu so dense menus get more room", () => {
+        const body = make().find("aside .offcanvas-body");
+        expect(body.classes()).toContain("p-2");
+        expect(body.classes()).not.toContain("p-3");
+    });
     it("replaces the menu with the menu slot", () => {
         const w = make({ slots: { menu: "<p id='custom'>x</p>" } });
         expect(w.find("#custom").exists()).toBe(true);

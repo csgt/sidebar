@@ -41,7 +41,7 @@
                     </template>
                 </SidebarSearch>
             </div>
-            <div class="offcanvas-body d-block flex-grow-1 overflow-auto p-3">
+            <div class="offcanvas-body d-block flex-grow-1 overflow-auto p-2">
                 <nav :aria-label="mainMenuLabel">
                     <slot name="menu">
                         <CsgtMenu id="app-sidebar-menu" :nodes="filtered" :force-open="query.trim() !== ''" />
