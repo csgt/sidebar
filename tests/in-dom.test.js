@@ -34,3 +34,19 @@ describe("in-DOM template (Blade output)", () => {
         expect(root.querySelector("button.nav-link").getAttribute("aria-expanded")).toBe("true");
     });
 });
+
+describe("auth screens in-DOM (Blade output)", () => {
+    it("renders errors and old input as text even with entity payloads", () => {
+        delete window.pwned;
+        const esc = (v) => JSON.stringify(v).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const payload = "&quot;+(window.pwned=1)+&quot;";
+        document.body.innerHTML = `<div id="app"><csgt-layout guest app-name="App"><csgt-login action="/login" csrf="t" :errors="${esc({ email: [payload] })}" :old="${esc({ email: payload })}" :labels="${esc({ login: "Entrar" })}"></csgt-login></csgt-layout></div>`;
+        const app = createApp();
+        app.use(CsgtSidebar);
+        app.mount("#app");
+        expect(window.pwned).toBeUndefined();
+        expect(document.querySelector(".invalid-feedback").textContent).toBe(payload);
+        expect(document.querySelector("input[name=email]").value).toBe(payload);
+        expect(document.querySelector("h1").textContent).toBe("Entrar");
+    });
+});

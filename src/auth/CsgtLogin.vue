@@ -1,0 +1,46 @@
+<template>
+    <CsgtAuthCard :title="t.login" :subtitle="t.loginSubtitle" :status="status" :app-name="appName" :logo="logo">
+        <CsgtAuthForm :action="action" :csrf="csrf" :submit-label="t.login">
+            <CsgtAuthField v-model="email" name="email" type="email" :label="t.email" :error="error('email')" autocomplete="email" autofocus />
+            <CsgtAuthField v-model="password" name="password" type="password" :label="t.password" :error="error('password')" autocomplete="current-password" :show-label="t.show" :hide-label="t.hide" />
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check form-switch">
+                    <input id="auth-remember" v-model="remember" class="form-check-input" type="checkbox" role="switch" name="remember" value="1">
+                    <label class="form-check-label" for="auth-remember">{{ t.remember }}</label>
+                </div>
+                <a v-if="forgotUrl" :href="forgotUrl" class="small">{{ t.forgotPassword }}</a>
+            </div>
+        </CsgtAuthForm>
+        <template v-if="registerUrl" #footer>{{ t.noAccount }} <a :href="registerUrl">{{ t.register }}</a></template>
+    </CsgtAuthCard>
+</template>
+
+<script>
+import CsgtAuthCard from "./CsgtAuthCard.vue";
+import CsgtAuthForm from "./CsgtAuthForm.vue";
+import CsgtAuthField from "./CsgtAuthField.vue";
+import { authProps, mergeLabels, firstError } from "./auth.js";
+
+export default {
+    name: "CsgtLogin",
+    components: { CsgtAuthCard, CsgtAuthForm, CsgtAuthField },
+    props: {
+        ...authProps,
+        forgotUrl: { type: String, default: "" },
+        registerUrl: { type: String, default: "" },
+    },
+    data() {
+        return { email: this.old.email || "", password: "", remember: this.old.remember === undefined ? true : !!this.old.remember };
+    },
+    computed: {
+        t() {
+            return mergeLabels(this.labels);
+        },
+    },
+    methods: {
+        error(key) {
+            return firstError(this.errors, key);
+        },
+    },
+};
+</script>

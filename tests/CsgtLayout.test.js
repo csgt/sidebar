@@ -148,6 +148,6 @@ describe("CsgtLayout", () => {
     it("install registers the components globally", () => {
         const names = [];
         install({ component: (n) => names.push(n) });
-        expect(names).toEqual(["csgt-layout", "csgt-menu", "csgt-account-menu", "sidebar-search"]);
+        expect(names).toEqual(expect.arrayContaining(["csgt-layout", "csgt-menu", "csgt-account-menu", "sidebar-search"]));
     });
 });

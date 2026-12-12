@@ -9,6 +9,9 @@
 - `logo` prop (image URL) for the sidebar header.
 - Text props with Spanish defaults (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`); pass them through `__()` to translate.
 
+- Auth screens: `csgt-login`, `csgt-register`, `csgt-forgot-password`, `csgt-reset-password`, `csgt-confirm-password`, `csgt-verify-email` (plus `csgt-auth-card`, `csgt-auth-form`, `csgt-auth-field`), Bootstrap-only, posting to existing Laravel routes. See the README.
+- The guest layout provides `app-name` and `logo` to the auth screens.
+
 ### Changed (breaking)
 - The top bar and the sidebar header share one height (`--csgt-topbar-height`, default `3.5rem`, border included) so their bottom borders align. The sidebar header grows only while the search field is open.
 - The sidebar body uses `p-2` instead of `p-3`, giving dense menus more room.

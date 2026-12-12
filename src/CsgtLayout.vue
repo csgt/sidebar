@@ -105,6 +105,7 @@
 </template>
 
 <script>
+import { computed } from "vue";
 import { Offcanvas } from "bootstrap";
 import CsgtMenu from "./CsgtMenu.vue";
 import CsgtAccountMenu from "./CsgtAccountMenu.vue";
@@ -132,6 +133,10 @@ export default {
         emptyMessage: { type: String, default: "No hay elementos que coincidan." },
         profileLabel: { type: String, default: "Perfil" },
         logoutLabel: { type: String, default: "Cerrar sesión" },
+    },
+    provide() {
+        // Lets the auth screens (rendered inside the guest layout) show the logo / app name.
+        return { csgtBrand: computed(() => ({ appName: this.appName, logo: this.logo })) };
     },
     data() {
         return { query: "", collapsed: false, desktop: true, drawerOpen: false };

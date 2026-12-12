@@ -72,6 +72,12 @@ Slots: `brand` (top of the sidebar; defaults to the `logo` image, or `app-name` 
 
 The desktop collapse, mobile drawer, `inert` and `aria-expanded` handling live inside the component; no app-side script is needed.
 
+### Auth screens
+
+`csgt-login`, `csgt-register`, `csgt-forgot-password`, `csgt-reset-password`, `csgt-confirm-password` and `csgt-verify-email` render the login-style screens with Bootstrap classes only (floating labels, a password show/hide button, an `alert` for status, a spinner on submit). They post a normal HTML form to your existing Laravel routes, so controllers and validation do not change. Use them inside `<csgt-layout guest>`, which supplies the logo and app name.
+
+Props (all screens): `action`, `csrf`, `errors` (`(object) $errors->getMessages()`), `old` (`(object) old()`), `status`, `labels`, plus `forgot-url` / `register-url` (login), `login-url` (register, forgot), `token` / `email` (reset), `forgot-url` (confirm). `labels` is merged over Spanish defaults; the `csgt/ui` stubs build it with `__()`. Pass data with `{{ json_encode(...) }}` in double quotes, never `@json($x, FLAGS)`.
+
 ## Publish
 
 Run `./dockerpublish.sh --dry-run` to preview the package using Docker. Run `./dockerpublish.sh` to publish with an npm account that has publish access to the `@csgt` scope. Set `NPM_TOKEN` to authenticate with a token, or sign in when the script prompts you.
