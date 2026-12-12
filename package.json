@@ -1,6 +1,6 @@
 {
     "name": "@csgt/sidebar",
-    "version": "4.1.2",
+    "version": "4.1.3",
     "description": "Bootstrap 5.3 sidebar for server-rendered CSGT menus",
     "keywords": [
         "sidebar",
@@ -19,7 +19,6 @@
     "author": "Jose Galindo",
     "type": "module",
     "exports": {
-        ".": "./src/index.js",
         "./bootstrap.css": "./src/bootstrap.css",
         "./compat": "./src/compat.js",
         "./compat.css": "./src/compat.css",
@@ -27,7 +26,6 @@
         "./sidebar.css": "./src/sidebar.css",
         "./vue": "./src/SidebarSearch.vue"
     },
-    "main": "./src/index.js",
     "files": [
         "src/"
     ],

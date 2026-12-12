@@ -16,32 +16,6 @@
     rotate: -90deg;
 }
 
-:is([data-csgt-sidebar-menu], .sidebar-menu) .nav-treeview {
-    flex-flow: column nowrap;
-    margin-inline-start: 1rem;
-    padding-inline-start: .5rem;
-    border-inline-start: var(--bs-border-width) solid var(--bs-border-color);
-}
-
-:is([data-csgt-sidebar-menu], .sidebar-menu) li:not(.menu-open)
-    > .nav-treeview:not(:has(a.active, a[aria-current="page"])) {
-    display: none;
-}
-
-:is([data-csgt-sidebar-menu], .sidebar-menu) .nav-treeview > .nav-item {
-    margin-left: 0 !important;
-}
-
-:is([data-csgt-sidebar-menu], .sidebar-menu) .nav-item > .nav-link:has(> p) {
-    display: flex;
-    align-items: baseline;
-    gap: .5rem;
-}
-
-:is([data-csgt-sidebar-menu], .sidebar-menu) .nav-link > p {
-    margin: 0;
-}
-
 :is([data-csgt-sidebar-menu], .sidebar-menu) .nav-icon {
     flex: none;
     width: 1.25em;

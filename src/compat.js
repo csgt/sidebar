@@ -1,5 +1,4 @@
 import { Offcanvas } from "bootstrap";
-import { enhanceSidebarMenu } from "./index.js";
 
 export class AdminLteCompatibility {
     static mount(root = document) {
@@ -19,7 +18,6 @@ export class AdminLteCompatibility {
 
             toggler.setAttribute("aria-controls", sidebar.id);
             toggler.setAttribute("aria-label", sidebar.getAttribute("aria-label"));
-            layout.querySelectorAll('[data-lte-toggle="treeview"]').forEach(enhanceSidebarMenu);
 
             const desktop = matchMedia("(min-width: 992px)");
             const drawer = Offcanvas.getOrCreateInstance(sidebar);

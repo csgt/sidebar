@@ -1,6 +1,6 @@
 # CSGT Sidebar
 
-A responsive Bootstrap 5.3 sidebar and a browser adapter for menus rendered by `Csgt\Utils\Menu::menu()`. The adapter preserves the server-rendered destinations, translated labels, icons, and active links. It opens every ancestor of an active link and uses Bootstrap Collapse to allow one open branch per level.
+A responsive Bootstrap 5.3 sidebar for menus rendered by `Csgt\Utils\Menu::menu()` (`csgt/menu` ^9.0.1). The server renders the final markup, with Bootstrap Collapse attributes, carets and open ancestors of the active link, so the package ships styles and an optional search component and no menu script.
 
 ## JavaScript and CSS
 
@@ -10,12 +10,9 @@ Install with `npm install @csgt/sidebar`. Bootstrap 5.3 is installed with it. Us
 import "bootstrap";
 import "@csgt/sidebar/bootstrap.css";
 import "@csgt/sidebar/sidebar.css";
-import { enhanceSidebarMenu } from "@csgt/sidebar";
-
-document.querySelectorAll("[data-csgt-sidebar-menu]").forEach(enhanceSidebarMenu);
 ```
 
-Run the adapter after the menu has been rendered. Load the full Bootstrap JavaScript (`import "bootstrap"`). Do not combine it with `@csgt/sidebar/plugins`: that entry point is a second copy of Collapse and Offcanvas, and loading both makes menu headers toggle twice. Use `plugins` only when nothing else imports Bootstrap. The sidebar uses the icons already supplied by your application.
+Load the full Bootstrap JavaScript (`import "bootstrap"`). Do not combine it with `@csgt/sidebar/plugins`: that entry point is a second copy of Collapse and Offcanvas, and loading both makes menu headers toggle twice. Use `plugins` only when nothing else imports Bootstrap. The sidebar uses the icons already supplied by your application.
 
 ## Existing AdminLTE 4 layouts
 
@@ -29,7 +26,7 @@ import "@csgt/sidebar/compat.css";
 AdminLteCompatibility.mount();
 ```
 
-The compatibility files handle the CSGT `app-wrapper` shell, legacy sidebar toggle, nested menu, and role header controls. The sidebar can be hidden on desktop and opens as a Bootstrap drawer on mobile. This stylesheet already includes the sidebar styles. If your existing entry imports Bootstrap JavaScript, the compatibility module shares that import. For a layout without a Bootstrap stylesheet, also import `@csgt/sidebar/bootstrap.css`.
+The compatibility files handle the CSGT `app-wrapper` shell, legacy sidebar toggle, and role header controls (the menu itself comes from `csgt/menu` ^9.0.1). The sidebar can be hidden on desktop and opens as a Bootstrap drawer on mobile. This stylesheet already includes the sidebar styles. If your existing entry imports Bootstrap JavaScript, the compatibility module shares that import. For a layout without a Bootstrap stylesheet, also import `@csgt/sidebar/bootstrap.css`.
 
 If only your role editor still uses the legacy `card-tools` and `btn-tool` classes, import `@csgt/sidebar/compat.css` in place of `@csgt/sidebar/sidebar.css`. The stylesheet will style those controls without initializing the legacy layout.
 
@@ -62,11 +59,11 @@ Place the drawer alongside the page column. The `lg` breakpoint keeps the sideba
 </div>
 ```
 
-Set `--csgt-sidebar-width` on the drawer to override its default width of `16rem`. Set `data-bs-theme="dark"` on the drawer for a dark color scheme. The adapter accepts a list of `a.nav-link` entries, with nested `ul.nav-treeview` siblings for branches. Mark the current link with `.active`.
+Set `--csgt-sidebar-width` on the drawer to override its default width of `16rem`. Set `data-bs-theme="dark"` on the drawer for a dark color scheme. The menu markup comes from `csgt/menu` ^9.0.1: branch buttons toggle nested `ul.collapse` lists through Bootstrap Collapse, and the `<ul data-csgt-sidebar-menu>` is their accordion parent.
 
 ## Vue search
 
-Import `SidebarSearch` from `@csgt/sidebar/vue` in an app with Vue 2.6+ or Vue 3 and a single-file component compiler (`vue-loader` or `@vitejs/plugin-vue`). Place the component above the enhanced menu and pass the list's HTML ID as `menu-id`.
+Import `SidebarSearch` from `@csgt/sidebar/vue` in an app with Vue 2.6+ or Vue 3 and a single-file component compiler (`vue-loader` or `@vitejs/plugin-vue`). Place the component above the menu and pass the list's HTML ID as `menu-id`.
 
 ```vue
 <SidebarSearch menu-id="sidebar-menu" />
