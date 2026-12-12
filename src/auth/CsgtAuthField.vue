@@ -21,10 +21,12 @@
                 v-if="isPassword"
                 type="button"
                 class="btn btn-light border rounded-end-3"
+                :aria-label="visible ? hideLabel : showLabel"
+                :title="visible ? hideLabel : showLabel"
                 :aria-pressed="String(visible)"
                 :aria-controls="id"
                 @click="visible = !visible"
-            >{{ visible ? hideLabel : showLabel }}</button>
+            ><!-- keyed span: Font Awesome swaps <i> for <svg>, so Vue must own (and replace) the wrapper --><span :key="visible" aria-hidden="true"><i class="fas" :class="visible ? 'fa-eye-slash' : 'fa-eye'"></i></span></button>
         </div>
         <div v-if="error" class="invalid-feedback d-block">{{ error }}</div>
     </div>

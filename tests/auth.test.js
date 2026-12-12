@@ -52,15 +52,34 @@ describe("shared card and form behavior (via CsgtLogin)", () => {
         expect(w.find("button[type=submit]").attributes("disabled")).toBeDefined();
         expect(w.find(".spinner-border").exists()).toBe(true);
     });
-    it("toggles password visibility with an accessible button", async () => {
+    it("toggles password visibility with an icon-only button that keeps an accessible name", async () => {
         const w = mount(CsgtLogin, { props: base });
         const toggle = w.find("button[aria-pressed]");
         expect(w.find("input[name=password]").attributes("type")).toBe("password");
-        expect(toggle.text()).toBe("Mostrar");
+        expect(toggle.text()).toBe("");
+        expect(toggle.attributes("aria-label")).toBe("Mostrar");
+        expect(toggle.find("i").classes()).toEqual(expect.arrayContaining(["fas", "fa-eye"]));
+        expect(toggle.find("i").classes()).not.toContain("fa-eye-slash");
         await toggle.trigger("click");
         expect(w.find("input[name=password]").attributes("type")).toBe("text");
-        expect(toggle.text()).toBe("Ocultar");
+        expect(toggle.attributes("aria-label")).toBe("Ocultar");
         expect(toggle.attributes("aria-pressed")).toBe("true");
+        expect(toggle.find("i").classes()).toContain("fa-eye-slash");
+    });
+    it("shows the right icon even after Font Awesome replaced the <i> with an <svg>", async () => {
+        const w = mount(CsgtLogin, { props: base, attachTo: document.body });
+        const swap = () => w.element.querySelectorAll("button[aria-pressed] i").forEach((i) => {
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("data-icon", i.classList.contains("fa-eye-slash") ? "eye-slash" : "eye");
+            i.replaceWith(svg);
+        });
+        swap();
+        await w.find("button[aria-pressed]").trigger("click");
+        swap();
+        const icons = w.element.querySelectorAll("button[aria-pressed] svg");
+        expect(icons).toHaveLength(1);
+        expect(icons[0].getAttribute("data-icon")).toBe("eye-slash");
+        w.unmount();
     });
     it("overrides labels with the labels prop and keeps Spanish defaults otherwise", () => {
         const w = mount(CsgtLogin, { props: { ...base, labels: { email: "Email" } } });
