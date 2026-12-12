@@ -13,7 +13,7 @@
             :aria-label="menuLabel"
             data-bs-theme="dark"
         >
-            <div class="offcanvas-header d-flex flex-shrink-0 border-bottom px-3 py-2">
+            <div class="offcanvas-header csgt-sidebar-header d-flex align-items-center flex-shrink-0 border-bottom px-3 py-2">
                 <SidebarSearch
                     v-model="query"
                     compact
@@ -63,7 +63,7 @@
         </aside>
 
         <div class="app-page d-flex flex-column flex-grow-1">
-            <header class="navbar sticky-top bg-body border-bottom">
+            <header class="navbar csgt-topbar sticky-top bg-body border-bottom">
                 <div class="container-fluid">
                     <button
                         ref="toggle"

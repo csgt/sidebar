@@ -10,6 +10,7 @@
 - Text props with Spanish defaults (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`); pass them through `__()` to translate.
 
 ### Changed (breaking)
+- The top bar and the sidebar header share one height (`--csgt-topbar-height`, default `3.5rem`, border included) so their bottom borders align. The sidebar header grows only while the search field is open.
 - The sidebar body uses `p-2` instead of `p-3`, giving dense menus more room.
 - The sidebar header shows the `logo` image, or `app-name` as a fallback, in place of the "Menú" title (customize with the `brand` slot). The top bar no longer shows the app name. The sidebar is labelled with `menu-label` via `aria-label`.
 - Vue 2 is no longer supported (`vue ^3.3.0` peer dependency).

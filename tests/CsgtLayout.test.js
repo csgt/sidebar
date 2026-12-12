@@ -1,5 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { mount } from "@vue/test-utils";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import CsgtLayout from "../src/CsgtLayout.vue";
 import { install } from "../src/index.js";
 
@@ -69,6 +71,17 @@ describe("CsgtLayout", () => {
         const body = make().find("aside .offcanvas-body");
         expect(body.classes()).toContain("p-2");
         expect(body.classes()).not.toContain("p-3");
+    });
+    it("aligns the sidebar header with the top bar through one shared height variable", () => {
+        const w = make();
+        expect(w.find("header").classes()).toContain("csgt-topbar");
+        expect(w.find("aside .offcanvas-header").classes()).toContain("csgt-sidebar-header");
+        const css = readFileSync(resolve(process.cwd(), "src/sidebar.css"), "utf8");
+        const rule = (sel) => [...css.matchAll(new RegExp("(?:^|[,}\\s])" + sel.replace(/\./g, "\\.") + "\\s*[,{][^{}]*\\{([^}]*)\\}|(?:^|[,}\\s])" + sel.replace(/\./g, "\\.") + "\\s*\\{([^}]*)\\}", "g"))].map((m) => m[1] ?? m[2]).join("");
+        expect(rule(".csgt-topbar")).toMatch(/height:\s*var\(--csgt-topbar-height,\s*3\.5rem\)/);
+        expect(rule(".csgt-sidebar-header")).toMatch(/min-height:\s*var\(--csgt-topbar-height,\s*3\.5rem\)/);
+        expect(rule(".csgt-topbar")).toMatch(/box-sizing:\s*border-box/);
+        expect(rule(".csgt-sidebar-header")).toMatch(/box-sizing:\s*border-box/);
     });
     it("replaces the menu with the menu slot", () => {
         const w = make({ slots: { menu: "<p id='custom'>x</p>" } });

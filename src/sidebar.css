@@ -1,3 +1,19 @@
+/* The top bar and the sidebar header share one height so their bottom borders line up.
+   The sidebar header grows (min-height) when the search field is open. */
+.csgt-topbar,
+.csgt-sidebar-header {
+    box-sizing: border-box;
+}
+
+.csgt-topbar {
+    height: var(--csgt-topbar-height, 3.5rem);
+    padding-block: 0;
+}
+
+.csgt-sidebar-header {
+    min-height: var(--csgt-topbar-height, 3.5rem);
+}
+
 .csgt-sidebar-toggle {
     --bs-navbar-toggler-font-size: 1rem;
     --bs-navbar-toggler-padding-x: 0.5rem;
