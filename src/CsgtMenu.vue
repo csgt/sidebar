@@ -45,6 +45,9 @@ export default {
     },
     methods: {
         toggle(key) {
+            if (this.forceOpen) {
+                return; // every branch is open while searching; keep the saved state intact
+            }
             const opening = !this.open[key] && !this.forceOpen;
             if (!opening) {
                 delete this.open[key];

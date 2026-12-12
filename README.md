@@ -49,8 +49,8 @@ app.mount("#app");
 ```blade
 <div id="app">
   <csgt-layout app-name="{{ config('app.name') }}"
-      :user='@json(auth()->user()->only("name", "email"), JSON_HEX_APOS | JSON_HEX_QUOT)'
-      :menu='@json(\Csgt\Utils\Menu::nodes(), JSON_HEX_APOS | JSON_HEX_QUOT)'
+      :user="{{ json_encode(auth()->user()->only(['name', 'email']), JSON_INVALID_UTF8_SUBSTITUTE) }}"
+      :menu="{{ json_encode(\Csgt\Utils\Menu::nodes(), JSON_INVALID_UTF8_SUBSTITUTE) }}"
       profile-url="{{ route('profile.index') }}" logout-url="{{ route('logout') }}" csrf="{{ csrf_token() }}">
     <template #title>@yield('title')</template>
     <template #breadcrumb>@yield('breadcrumb')</template>
@@ -58,6 +58,8 @@ app.mount("#app");
   </csgt-layout>
 </div>
 ```
+
+Pass the data with `{{ json_encode(...) }}` inside double quotes, as above, so Blade HTML-escapes `&`, quotes and `<`. Do not use `@json($x, FLAGS)`: it replaces Blade's default escape flags, and an `&quot;` in a user name or menu label could then execute code in Vue's template compiler.
 
 Menu nodes are `{label, icon, url, active, children}`; `Menu::nodes()` from `csgt/utils` builds them (the server decides which leaf is `active`; Vue opens its ancestors). Labels render as text.
 

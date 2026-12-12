@@ -1,5 +1,5 @@
 <template>
-    <li v-for="(node, index) in nodes" :key="path + index" class="nav-item">
+    <li v-for="(node, index) in nodes" :key="rowKey(node)" class="nav-item">
         <template v-if="node.children && node.children.length">
             <button
                 type="button"
@@ -43,6 +43,10 @@ export default {
         menu: { type: Object, required: true },
     },
     methods: {
+        // Stable keys: rows must not be reused across different items (Font Awesome swaps <i> for <svg>).
+        rowKey(node) {
+            return (node.url || "") + "|" + node.label;
+        },
         key(index) {
             return this.path ? this.path + "." + index : String(index);
         },
