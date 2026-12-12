@@ -88,7 +88,7 @@
                         <div class="col-sm-6">
                             <h3 class="mb-0"><slot name="title"></slot></h3>
                         </div>
-                        <div class="col-sm-6">
+                        <div class="col-sm-6 d-sm-flex justify-content-sm-end">
                             <slot name="breadcrumb"></slot>
                         </div>
                     </div>

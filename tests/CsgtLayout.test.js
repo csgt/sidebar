@@ -44,6 +44,7 @@ describe("CsgtLayout", () => {
         for (const id of ["t", "b", "br", "ha", "f"]) expect(w.find("#" + id).exists()).toBe(true);
         expect(w.find("aside #br").exists()).toBe(true);
         expect(w.find("aside .offcanvas-title").text()).toBe("BR");
+        expect(w.find("main .d-sm-flex.justify-content-sm-end #b").exists()).toBe(true);
     });
     it("shows the app name in the sidebar header and not in the top bar", () => {
         const w = make();
