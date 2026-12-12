@@ -93,9 +93,10 @@ describe("CsgtLayout", () => {
         await input.setValue("zzz");
         expect(w.find("[role=status]").text()).toContain("No hay elementos");
     });
-    it("copyright shows 2025 for 2025 and a range afterwards", () => {
-        expect(make({ props: { ...props, year: 2025, company: "ACME" } }).find("footer").text()).toMatch(/2025\b(?!-)/);
-        expect(make({ props: { ...props, year: 2027 } }).find("footer").text()).toContain("2025-2027");
+    it("renders no footer element unless the footer slot is used", () => {
+        expect(make().find("footer").exists()).toBe(false);
+        const w = make({ slots: { footer: "<span id='f'>pie</span>" } });
+        expect(w.find("footer #f").text()).toBe("pie");
     });
     it("removes the media query listener on unmount", () => {
         const w = make();

@@ -1,0 +1,18 @@
+# Changelog
+
+## 5.0.0
+
+### Added
+- `<csgt-layout>`: the whole app shell (sidebar, menu search, account menu, header, content area, footer) as one Vue 3 component, with slots `brand`, `header-actions`, `sidebar-header`, `menu`, `sidebar-footer`, `title`, `breadcrumb`, `footer` and a default slot. `guest` renders only the default slot, centered.
+- `CsgtMenu`, a menu rendered from data (`{label, icon, url, active, children}`, as returned by `Csgt\Utils\Menu::nodes()`), and `CsgtAccountMenu`.
+- The desktop collapse, mobile drawer, `inert` and `aria-expanded` handling now live inside the component; apps no longer carry that script in `resources/js/app.js`.
+- Text props with Spanish defaults (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`); pass them through `__()` to translate.
+
+### Changed (breaking)
+- Vue 2 is no longer supported (`vue ^3.3.0` peer dependency).
+- `@csgt/sidebar/vue` now exports a plugin (default, `app.use(...)`) and the components `CsgtLayout`, `CsgtMenu`, `CsgtAccountMenu` and `SidebarSearch`, instead of a bare `SidebarSearch`.
+- `SidebarSearch` takes `v-model` and `controls` (instead of `menu-id`) and filters data instead of reading the DOM.
+- The menu is no longer server-rendered HTML. Replace `Menu::menu()` and the Blade sidebar with `Menu::nodes()` and `<csgt-layout>`. Use the `menu` slot if you must keep custom menu HTML.
+- The footer is a single `footer` slot: there are no `company`, `company-url`, `version` or `year` props. Put the copyright and version text in your Blade.
+- Pass `user` and `menu` with `{{ json_encode(...) }}` inside double quotes. Do not use `@json($x, FLAGS)`: it replaces Blade's default escape flags and can let an `&quot;` in a name or label execute code in Vue's template compiler.
+- The `./compat` and `./compat.css` files are unchanged.

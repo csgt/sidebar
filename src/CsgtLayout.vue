@@ -95,19 +95,8 @@
                     <slot></slot>
                 </div>
             </main>
-            <footer class="bg-body border-top px-3 py-3 text-body-secondary">
-                <slot name="footer">
-                    <div class="d-sm-flex justify-content-between gap-3">
-                        <div>
-                            <strong>Copyright &copy; {{ years }}
-                                <a v-if="companyUrl" :href="companyUrl">{{ company }}</a><template v-else>{{ company }}</template>.</strong>
-                            {{ rightsLabel }}
-                        </div>
-                        <div v-if="version" class="d-none d-sm-block text-nowrap">
-                            <b>{{ versionLabel }}</b> {{ version }}
-                        </div>
-                    </div>
-                </slot>
+            <footer v-if="$slots.footer" class="bg-body border-top px-3 py-3 text-body-secondary">
+                <slot name="footer"></slot>
             </footer>
         </div>
     </div>
@@ -132,10 +121,6 @@ export default {
         csrf: { type: String, default: "" },
         profileActive: { type: Boolean, default: false },
         guest: { type: Boolean, default: false },
-        company: { type: String, default: "" },
-        companyUrl: { type: String, default: "" },
-        version: { type: String, default: "" },
-        year: { type: Number, default: () => new Date().getFullYear() },
         menuLabel: { type: String, default: "Menú" },
         mainMenuLabel: { type: String, default: "Menú principal" },
         closeMenuLabel: { type: String, default: "Cerrar menú" },
@@ -144,8 +129,6 @@ export default {
         emptyMessage: { type: String, default: "No hay elementos que coincidan." },
         profileLabel: { type: String, default: "Perfil" },
         logoutLabel: { type: String, default: "Cerrar sesión" },
-        rightsLabel: { type: String, default: "Todos los derechos reservados." },
-        versionLabel: { type: String, default: "Versión" },
     },
     data() {
         return { query: "", collapsed: false, desktop: true, drawerOpen: false };
@@ -162,9 +145,6 @@ export default {
         },
         expanded() {
             return this.desktop ? !this.collapsed : this.drawerOpen;
-        },
-        years() {
-            return this.year === 2025 ? "2025" : "2025-" + this.year;
         },
     },
     mounted() {

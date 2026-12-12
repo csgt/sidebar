@@ -32,6 +32,8 @@ If only your role editor still uses the legacy `card-tools` and `btn-tool` class
 
 ## Vue layout (v5)
 
+See [CHANGELOG.md](CHANGELOG.md) for upgrading from v4.
+
 v5 is Vue 3 only and replaces the hand-written Blade layout with one component. The server sends data (the menu tree and the user) and Vue renders everything: sidebar, search, account menu, header, content area and footer.
 
 ```js
@@ -55,6 +57,7 @@ app.mount("#app");
     <template #title>@yield('title')</template>
     <template #breadcrumb>@yield('breadcrumb')</template>
     @yield('content')
+    <template #footer>© {{ date('Y') }} {{ config('app.name') }}</template>
   </csgt-layout>
 </div>
 ```
@@ -63,18 +66,11 @@ Pass the data with `{{ json_encode(...) }}` inside double quotes, as above, so B
 
 Menu nodes are `{label, icon, url, active, children}`; `Menu::nodes()` from `csgt/utils` builds them (the server decides which leaf is `active`; Vue opens its ancestors). Labels render as text.
 
-Props: `app-name`, `user`, `menu`, `profile-url`, `logout-url`, `csrf`, `profile-active`, `guest`, `company`, `company-url`, `version`, `year`, and text props (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`, `rights-label`, `version-label`) with Spanish defaults.
+Props: `app-name`, `user`, `menu`, `profile-url`, `logout-url`, `csrf`, `profile-active`, `guest`, and text props (`menu-label`, `main-menu-label`, `close-menu-label`, `search-label`, `close-search-label`, `empty-message`, `profile-label`, `logout-label`) with Spanish defaults. Pass them through Blade's `__()` to translate the layout, as the `csgt/ui` stub does; menu labels are already translated by `Menu::nodes()`.
 
-Slots: `brand`, `header-actions`, `sidebar-header`, `menu` (replaces the data-driven menu, e.g. for custom menu HTML), `sidebar-footer` (replaces the account menu), `title`, `breadcrumb`, `footer`, and the default slot for page content. With `guest`, only the default slot renders, centered (login and similar pages).
+Slots: `brand`, `header-actions`, `sidebar-header`, `menu` (replaces the data-driven menu, e.g. for custom menu HTML), `sidebar-footer` (replaces the account menu), `title`, `breadcrumb`, `footer` (the whole footer; the `<footer>` element only renders when you fill it, so company, version and copyright text live in your Blade), and the default slot for page content. With `guest`, only the default slot renders, centered (login and similar pages).
 
 The desktop collapse, mobile drawer, `inert` and `aria-expanded` handling live inside the component; no app-side script is needed.
-
-### Upgrading from v4
-
-- Vue 2 is no longer supported.
-- `SidebarSearch` takes `v-model` and `controls` instead of `menu-id` and no longer reads the DOM; use it through `csgt-layout` unless you build your own shell.
-- `import ... from "@csgt/sidebar/vue"` now exports the plugin and the components (`CsgtLayout`, `CsgtMenu`, `CsgtAccountMenu`, `SidebarSearch`), not a bare `SidebarSearch`.
-- Replace `Menu::menu()` HTML and the Blade sidebar with `Menu::nodes()` and `<csgt-layout>`. The compat files (`./compat`, `./compat.css`) are unchanged.
 
 ## Publish
 
