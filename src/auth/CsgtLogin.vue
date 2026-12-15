@@ -1,6 +1,7 @@
 <template>
     <CsgtAuthCard :title="t.login" :subtitle="t.loginSubtitle" :status="status" :app-name="appName" :logo="logo" :tagline="tagline">
         <template v-if="$slots.aside" #aside><slot name="aside"></slot></template>
+        <template v-if="$slots.error" #error><slot name="error"></slot></template>
         <CsgtAuthForm :action="action" :csrf="csrf" :submit-label="t.login">
             <CsgtAuthField v-model="email" name="email" type="email" :label="t.email" :error="error('email')" autocomplete="email" autofocus />
             <CsgtAuthField v-model="password" name="password" type="password" :label="t.password" :error="error('password')" autocomplete="current-password" :show-label="t.show" :hide-label="t.hide" />
@@ -12,6 +13,12 @@
                 <a v-if="forgotUrl" :href="forgotUrl" class="small">{{ t.forgotPassword }}</a>
             </div>
         </CsgtAuthForm>
+        <template v-if="$slots.providers">
+            <div class="d-flex align-items-center text-body small my-4">
+                <div class="flex-grow-1 border-top"></div><span class="px-3">{{ t.or }}</span><div class="flex-grow-1 border-top"></div>
+            </div>
+            <div class="d-grid gap-2"><slot name="providers"></slot></div>
+        </template>
         <template v-if="registerUrl" #footer>{{ t.noAccount }} <a :href="registerUrl">{{ t.register }}</a></template>
     </CsgtAuthCard>
 </template>

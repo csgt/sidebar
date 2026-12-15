@@ -23,6 +23,7 @@
                 <p v-if="subtitle" class="text-body-secondary mb-4">{{ subtitle }}</p>
                 <div v-else class="mb-4"></div>
                 <div v-if="status" class="alert alert-success" role="status">{{ status }}</div>
+                <slot name="error"></slot>
                 <slot></slot>
                 <p v-if="$slots.footer" class="text-center text-body-secondary mt-4 mb-0">
                     <slot name="footer"></slot>
@@ -43,6 +44,7 @@
                         <p v-if="subtitle" class="text-body-secondary text-center small mb-4">{{ subtitle }}</p>
                         <div v-else class="mb-4"></div>
                         <div v-if="status" class="alert alert-success" role="status">{{ status }}</div>
+                        <slot name="error"></slot>
                         <slot></slot>
                     </div>
                 </div>

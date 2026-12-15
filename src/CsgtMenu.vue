@@ -43,7 +43,19 @@ export default {
             };
         },
     },
+    mounted() {
+        // Scroll the sidebar to the active item; on small screens the offcanvas is hidden until opened.
+        this.$nextTick(this.scrollToActive);
+        this.offcanvas = this.$el.closest(".offcanvas");
+        this.offcanvas?.addEventListener("shown.bs.offcanvas", this.scrollToActive);
+    },
+    beforeUnmount() {
+        this.offcanvas?.removeEventListener("shown.bs.offcanvas", this.scrollToActive);
+    },
     methods: {
+        scrollToActive() {
+            this.$el.querySelector("a.active")?.scrollIntoView({ block: "center" });
+        },
         toggle(key) {
             if (this.forceOpen) {
                 return; // every branch is open while searching; keep the saved state intact

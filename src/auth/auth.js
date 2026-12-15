@@ -23,6 +23,7 @@ const labelKeys = {
     hide: "Hide",
     login: "Login",
     loginSubtitle: "Enter your credentials to continue.",
+    or: "Or",
     remember: "Remember Me",
     forgotPassword: "Forgot Your Password?",
     noAccount: "Don't have an account?",
