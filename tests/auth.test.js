@@ -92,6 +92,23 @@ describe("shared card and form behavior (via CsgtLogin)", () => {
 });
 
 describe("CsgtLogin", () => {
+    it("requires an email by default", async () => {
+        const input = mount(CsgtLogin, { props: base }).get("input[name=email]");
+        await input.setValue("demo");
+        expect(input.element.validity.typeMismatch).toBe(true);
+    });
+    it("accepts usernames and emails when enabled and keeps the email field name", async () => {
+        const w = mount(CsgtLogin, { props: { ...base, allowUsername: true } });
+        const input = w.get("input[name=email]");
+        expect(input.attributes("autocomplete")).toBe("username");
+        expect(w.get("label[for=auth-email]").text()).toBe("Username or Email Address");
+        expect(input.element.checkValidity()).toBe(false);
+        for (const value of ["demo", "demo@example.com"]) {
+            await input.setValue(value);
+            expect(input.element.checkValidity()).toBe(true);
+            expect(new FormData(w.get("form").element).get("email")).toBe(value);
+        }
+    });
     it("has email, password and a remember-me switch checked by default", () => {
         const w = mount(CsgtLogin, { props: base });
         expect(names(w)).toEqual(["email", "password", "remember"]);

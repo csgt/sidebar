@@ -16,6 +16,7 @@ export const authProps = {
 // Laravel-style translation keys (English source strings, translated in `lang/<locale>.json`).
 const labelKeys = {
     email: "Email Address",
+    usernameOrEmail: "Username or Email Address",
     password: "Password",
     passwordConfirmation: "Confirm Password",
     name: "Name",

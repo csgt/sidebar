@@ -3,7 +3,7 @@
         <template v-if="$slots.aside" #aside><slot name="aside"></slot></template>
         <template v-if="$slots.error" #error><slot name="error"></slot></template>
         <CsgtAuthForm :action="action" :csrf="csrf" :submit-label="t.login">
-            <CsgtAuthField v-model="email" name="email" type="email" :label="t.email" :error="error('email')" autocomplete="email" autofocus />
+            <CsgtAuthField v-model="email" name="email" :type="allowUsername ? 'text' : 'email'" :label="allowUsername ? t.usernameOrEmail : t.email" :error="error('email')" :autocomplete="allowUsername ? 'username' : 'email'" autofocus />
             <CsgtAuthField v-model="password" name="password" type="password" :label="t.password" :error="error('password')" autocomplete="current-password" :show-label="t.show" :hide-label="t.hide" />
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div class="form-check form-switch">
@@ -34,6 +34,7 @@ export default {
     components: { CsgtAuthCard, CsgtAuthForm, CsgtAuthField },
     props: {
         ...authProps,
+        allowUsername: Boolean,
         forgotUrl: { type: String, default: "" },
         registerUrl: { type: String, default: "" },
     },
